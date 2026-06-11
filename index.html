@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI TOOLS CATALOG 2026 — 徹底検証！AIツール総力特集</title>
+<meta name="description" content="チャット・画像・動画・音楽・開発・自動化・研究まで、2026年の主要AIツール74本を機材レビュー誌スタイルで徹底検証。スペック表・評価メーター付き完全保存版。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Shippori+Mincho+B1:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbfaf7;
+  --paper2:#f1efe9;
+  --ink:#15140f;
+  --ink2:#55524a;
+  --ink3:#8d897e;
+  --rule:#d9d6cd;
+  --rule2:#bdb9ad;
+  --red:#d6000f;
+  --chat:#d6000f; --research:#0e7a5f; --image:#c4541e; --video:#1f4fa3;
+  --anim:#8a3fa8; --music:#a87b00; --vocal:#d4527e; --voice:#3a7d44;
+  --dev:#2455c3; --auto:#cc7a00; --hub:#5b5bd6; --local:#444444;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Sans JP",sans-serif;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.en{font-family:"Barlow Condensed",sans-serif;letter-spacing:.03em}
+.mincho{font-family:"Shippori Mincho B1",serif}
+
+/* ============ MASTHEAD / COVER ============ */
+.cover{border-bottom:4px double var(--ink);background:#fff}
+.cover-top{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:10px 5vw;border-bottom:1px solid var(--ink);
+  font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--ink2);
+}
+.cover-top .issue{color:var(--red)}
+.cover-main{padding:46px 5vw 0;position:relative}
+.cover-kicker{
+  display:inline-flex;align-items:center;gap:12px;margin-bottom:16px;
+}
+.cover-kicker .box{
+  background:var(--red);color:#fff;
+  padding:5px 16px;font-size:13px;font-weight:900;letter-spacing:.28em;
+}
+.cover-kicker .txt{font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--ink2)}
+h1.cover-title{
+  font-family:"Barlow Condensed",sans-serif;font-weight:700;
+  font-size:clamp(56px,12vw,168px);
+  line-height:.9;letter-spacing:.005em;
+}
+h1.cover-title .red{color:var(--red)}
+h1.cover-title .stroke{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.cover-sub{
+  display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;
+  padding:26px 0 34px;
+}
+.cover-lead{
+  font-family:"Shippori Mincho B1",serif;
+  font-weight:800;font-size:clamp(15px,2.2vw,21px);
+  max-width:660px;line-height:2.0;
+}
+.cover-lead em{font-style:normal;background:linear-gradient(transparent 64%, rgba(214,0,15,.22) 64%)}
+.cover-stats{
+  margin-left:auto;display:flex;border:1.5px solid var(--ink);background:#fff;
+}
+.cover-stats div{padding:10px 22px;text-align:center;border-left:1.5px solid var(--ink)}
+.cover-stats div:first-child{border-left:none}
+.cover-stats .num{font-family:"Barlow Condensed";font-weight:700;font-size:42px;line-height:1;color:var(--red)}
+.cover-stats .lbl{font-size:10px;font-weight:900;letter-spacing:.18em;color:var(--ink2)}
+.cover-contents{
+  border-top:1px solid var(--ink);
+  padding:14px 5vw;display:flex;flex-wrap:wrap;gap:6px 22px;
+  font-size:11.5px;font-weight:700;color:var(--ink2);
+}
+.cover-contents a{color:inherit;text-decoration:none;white-space:nowrap}
+.cover-contents a:hover{color:var(--red)}
+.cover-contents a b{font-family:"Barlow Condensed";font-size:13px;color:var(--red);margin-right:4px}
+
+/* ============ TOOLBAR ============ */
+.toolbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(251,250,247,.97);
+  border-bottom:1.5px solid var(--ink);
+  padding:10px 5vw;
+  display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+}
+.toolbar .brand{font-family:"Barlow Condensed";font-weight:700;font-size:21px;white-space:nowrap}
+.toolbar .brand span{color:var(--red)}
+.search{
+  flex:1;min-width:200px;max-width:360px;
+  display:flex;align-items:center;gap:8px;
+  border:1.5px solid var(--ink);background:#fff;
+  padding:6px 14px;
+}
+.search input{
+  border:none;outline:none;background:transparent;width:100%;
+  font-family:inherit;font-size:14px;font-weight:500;color:var(--ink);
+}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:2}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  white-space:nowrap;cursor:pointer;
+  border:1px solid var(--rule2);background:#fff;
+  padding:4px 13px;font-size:12px;font-weight:700;font-family:inherit;color:var(--ink2);
+  transition:all .15s;
+}
+.chip:hover,.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.count-note{font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap}
+
+/* ============ HOW TO READ ============ */
+.howto{
+  margin:40px 5vw 0;border:1.5px solid var(--ink);background:#fff;
+}
+.howto-head{
+  background:var(--ink);color:#fff;padding:8px 18px;
+  display:flex;align-items:baseline;gap:14px;
+}
+.howto-head .en{font-size:18px;font-weight:700;letter-spacing:.1em}
+.howto-head .ja{font-size:12px;font-weight:700;letter-spacing:.12em;color:#cfcbc0}
+.howto-body{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+}
+.howto-body div{
+  padding:14px 18px;border-left:1px solid var(--rule);font-size:12px;color:var(--ink2);
+}
+.howto-body div:first-child{border-left:none}
+.howto-body b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:2px}
+.howto-body .mark{color:var(--red);font-weight:900}
+.howto-note{
+  border-top:1px solid var(--rule);padding:8px 18px;font-size:10.5px;color:var(--ink3);
+}
+
+/* ============ BEST BUY 10 ============ */
+.feature{padding:56px 5vw 8px}
+.feature-band{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);
+  padding:14px 0;margin-bottom:6px;
+}
+.feature-band .big{
+  font-family:"Barlow Condensed";font-weight:700;
+  font-size:clamp(38px,6vw,70px);line-height:.9;color:var(--red);
+}
+.feature-band .ttl{font-family:"Shippori Mincho B1";font-weight:800;font-size:clamp(17px,2.6vw,26px)}
+.feature-sub{color:var(--ink2);font-size:13px;margin:10px 0 26px;max-width:720px}
+.top10{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  border-top:1px solid var(--rule2);border-left:1px solid var(--rule2);
+}
+.top10 a{
+  text-decoration:none;color:inherit;background:#fff;
+  border-right:1px solid var(--rule2);border-bottom:1px solid var(--rule2);
+  padding:18px 20px 16px;position:relative;display:block;
+  transition:background .15s;
+}
+.top10 a:hover{background:#fdf3f2}
+.top10 .rank{
+  font-family:"Barlow Condensed";font-weight:700;font-size:46px;line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px var(--red);
+}
+.top10 .name{font-family:"Barlow Condensed";font-weight:700;font-size:27px;line-height:1.1;margin:6px 0 4px}
+.top10 .why{font-size:12px;color:var(--ink2);font-weight:500}
+.top10 .arrow{position:absolute;top:16px;right:16px;font-size:16px;color:var(--red)}
+
+/* ============ SECTIONS ============ */
+main{padding:0 5vw 80px}
+.section{padding-top:64px}
+.sec-band{
+  background:var(--ink);color:#fff;
+  display:flex;align-items:center;gap:0;flex-wrap:wrap;
+}
+.sec-band .part{
+  background:var(--red);align-self:stretch;display:flex;align-items:center;
+  padding:10px 18px;font-family:"Barlow Condensed";font-weight:700;font-size:22px;letter-spacing:.08em;
+  white-space:nowrap;
+}
+.sec-band .sec-en{
+  font-family:"Barlow Condensed";font-weight:700;
+  font-size:clamp(24px,3.6vw,38px);line-height:1;padding:8px 20px;
+}
+.sec-band .sec-ja{
+  font-size:13px;font-weight:700;letter-spacing:.12em;color:#cfcbc0;
+  padding-right:20px;
+}
+.sec-band .sec-count{
+  margin-left:auto;font-family:"Barlow Condensed";font-weight:600;font-size:17px;
+  color:#cfcbc0;padding:8px 18px;letter-spacing:.1em;
+}
+.sec-lede{
+  font-family:"Shippori Mincho B1";font-weight:600;
+  font-size:13.5px;color:var(--ink2);margin:16px 0 26px;max-width:780px;line-height:2.0;
+}
+
+/* ============ GEAR REVIEW CARDS ============ */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(460px,1fr));
+  gap:26px;
+}
+@media(max-width:540px){.grid{grid-template-columns:1fr}}
+.gear{
+  background:#fff;border:1px solid var(--rule2);border-top:3px solid var(--c,var(--ink));
+  display:flex;flex-direction:column;position:relative;
+}
+.g-top{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 18px;border-bottom:1px solid var(--rule);
+  font-size:10.5px;font-weight:900;letter-spacing:.12em;
+}
+.g-no{font-family:"Barlow Condensed";font-weight:600;font-size:14px;letter-spacing:.1em;color:var(--ink3)}
+.g-cattag{color:var(--c,var(--ink))}
+.g-hot{
+  margin-left:auto;background:var(--red);color:#fff;
+  padding:1px 10px;font-size:10px;letter-spacing:.14em;
+}
+.g-head{
+  display:flex;gap:16px;align-items:center;padding:16px 18px 12px;
+}
+.g-photo{
+  position:relative;flex:none;width:74px;height:74px;
+  border:1px solid var(--rule2);background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:3px 3px 0 var(--paper2);
+}
+.g-photo>span{font-family:"Barlow Condensed";font-weight:700;font-size:34px;color:var(--c,var(--ink))}
+.g-photo>img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;background:#fff}
+.g-maker{font-size:10.5px;font-weight:900;letter-spacing:.2em;color:var(--ink3);text-transform:uppercase}
+h3.g-name{
+  font-family:"Barlow Condensed";font-weight:700;font-size:34px;line-height:1;
+}
+h3.g-name a{color:inherit;text-decoration:none}
+h3.g-name a:hover{color:var(--red)}
+h3.g-name .ext{font-size:14px;color:var(--rule2);vertical-align:super}
+.g-price{font-size:12px;font-weight:700;color:var(--ink2);margin-top:5px}
+.g-price b{color:var(--red)}
+.g-stars{
+  display:flex;align-items:center;gap:8px;
+  padding:0 18px 10px;font-size:14px;letter-spacing:2px;line-height:1;
+}
+.g-stars .fill{color:var(--red)}
+.g-stars .dim{color:var(--rule)}
+.g-stars i{
+  font-style:normal;font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--ink3);
+}
+.g-lead{
+  font-family:"Shippori Mincho B1";font-weight:800;font-size:15px;line-height:1.8;
+  padding:10px 18px;border-top:1px solid var(--rule);
+}
+.g-lead::before{content:"◉ ";color:var(--c,var(--ink))}
+.g-review{
+  font-family:"Shippori Mincho B1";font-weight:600;font-size:12.8px;line-height:2.0;
+  color:#2c2a24;padding:4px 18px 14px;text-align:justify;
+}
+.g-cols{
+  display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);
+}
+@media(max-width:420px){.g-cols{grid-template-columns:1fr}}
+.spec{padding:12px 18px;border-right:1px solid var(--rule)}
+.spec h4,.meters h4{
+  font-size:10px;font-weight:900;letter-spacing:.22em;color:var(--ink3);margin-bottom:7px;
+}
+.spec h4 span,.meters h4 span{color:var(--red)}
+.spec table{width:100%;border-collapse:collapse;font-size:11px}
+.spec th{
+  text-align:left;font-weight:700;color:var(--ink3);width:58px;
+  padding:3.5px 0;border-bottom:1px dotted var(--rule);vertical-align:top;white-space:nowrap;
+}
+.spec td{
+  padding:3.5px 0 3.5px 8px;border-bottom:1px dotted var(--rule);
+  font-weight:500;color:var(--ink);line-height:1.55;
+}
+.meters{padding:12px 18px}
+.meter{display:grid;grid-template-columns:52px 1fr 22px;gap:8px;align-items:center;margin-bottom:7px}
+.meter .lbl{font-size:10.5px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.meter .bar{
+  height:8px;background:var(--paper2);position:relative;
+  background-image:repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 1px), #fff calc(10% - 1px), #fff 10%);
+}
+.meter .bar i{
+  position:absolute;inset:0 auto 0 0;background:var(--c,var(--ink));
+}
+.meter .val{font-family:"Barlow Condensed";font-weight:700;font-size:14px;color:var(--ink2);text-align:right}
+.g-pc{
+  border-top:1px solid var(--rule);padding:11px 18px;
+  display:grid;gap:5px;font-size:11.5px;line-height:1.65;
+}
+.g-pc .pro::before{content:"◎ ";color:var(--red);font-weight:900}
+.g-pc .con::before{content:"△ ";color:var(--ink3);font-weight:900}
+.g-pc .pro{font-weight:700}
+.g-pc .con{color:var(--ink2);font-weight:500}
+.g-foot{
+  margin-top:auto;border-top:1px solid var(--rule);background:var(--paper);
+  padding:9px 18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+}
+.g-foot span{
+  font-size:10px;font-weight:700;color:var(--ink2);
+  background:#fff;border:1px solid var(--rule);padding:1px 9px;
+}
+.g-foot a{
+  margin-left:auto;font-family:"Barlow Condensed";font-weight:600;font-size:13px;letter-spacing:.08em;
+  color:var(--red);text-decoration:none;white-space:nowrap;
+}
+.g-foot a:hover{text-decoration:underline}
+.hidden{display:none!important}
+.no-result{
+  padding:60px 0;text-align:center;font-family:"Shippori Mincho B1";font-weight:800;
+  font-size:18px;color:var(--ink2);
+}
+
+/* ============ FOOTER ============ */
+footer{
+  border-top:4px double var(--ink);
+  background:#fff;
+  padding:44px 5vw 60px;
+}
+footer .f-title{font-family:"Barlow Condensed";font-weight:700;font-size:clamp(40px,7vw,84px);line-height:1;color:var(--red)}
+footer p{color:var(--ink2);font-size:13px;max-width:660px;margin-top:14px;font-family:"Shippori Mincho B1";font-weight:600;line-height:2.0}
+footer .f-meta{margin-top:30px;font-size:10.5px;letter-spacing:.2em;color:var(--ink3);font-weight:700}
+
+.totop{
+  position:fixed;right:18px;bottom:18px;z-index:99;
+  width:46px;height:46px;border:1.5px solid var(--ink);background:#fff;
+  font-family:"Barlow Condensed";font-weight:700;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.totop:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+@media(max-width:640px){
+  .cover-stats{margin-left:0}
+  .toolbar{padding:10px 4vw}
+  .search{max-width:none;order:3;flex-basis:100%}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<header class="cover">
+  <div class="cover-top en">
+    <span>AI TOOLS &amp; WORKFLOW MAGAZINE</span>
+    <span class="issue">2026 JUNE ISSUE — GEAR SPECIAL</span>
+    <span>定価：無料（知識は最強の通貨）</span>
+  </div>
+  <div class="cover-main">
+    <div class="cover-kicker">
+      <span class="box">総力特集</span>
+      <span class="txt">徹底検証◎いま「現場」で使えるAIツールはこれだ</span>
+    </div>
+    <h1 class="cover-title en">
+      AI TOOLS<br>
+      <span class="stroke">CATALOG</span> <span class="red">2026</span>
+    </h1>
+    <div class="cover-sub">
+      <div class="cover-lead">
+        スペック表を読み、評価メーターを睨み、財布と相談する——<br>
+        機材選びの流儀でAIツールを選ぶ時代が来た。<br>
+        <em>12ジャンル74モデルを編集部が実環境でチェック</em>。完全保存版でお届けする。
+      </div>
+      <div class="cover-stats">
+        <div><div class="num en">12</div><div class="lbl">GENRES</div></div>
+        <div><div class="num en">74</div><div class="lbl">MODELS</div></div>
+        <div><div class="num en">10</div><div class="lbl">BEST BUY</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-contents" id="coverContents"></div>
+</header>
+
+<!-- ============ TOOLBAR ============ -->
+<nav class="toolbar">
+  <div class="brand en">AI TOOLS <span>2026</span></div>
+  <div class="search">
+    <span>🔍</span>
+    <input id="searchInput" type="text" placeholder="ツール名・キーワードで検索…" aria-label="検索">
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="count-note"><span id="visibleCount">74</span> / 74</div>
+</nav>
+
+<!-- ============ HOW TO READ ============ -->
+<section class="howto">
+  <div class="howto-head">
+    <span class="en">HOW TO READ</span>
+    <span class="ja">— 本特集の見方</span>
+  </div>
+  <div class="howto-body">
+    <div><b><span class="mark">★</span> 総合評価（5段階）</b>編集部の独断と偏見による総合点。★5は「ジャンルの基準器」クラス。異論は大いに認める。</div>
+    <div><b><span class="mark">▮</span> 評価メーター（10段階）</b>「品質＝出力クオリティ」「コスパ＝価格対性能」「手軽さ＝導入・習熟のしやすさ」「拡張性＝カスタム・連携の伸びしろ」の4軸で計測。</div>
+    <div><b><span class="mark">◎／△</span> CHECK POINT</b>◎は推せるポイント、△は導入前に知っておくべき注意点。スペック表とあわせて「自分の用途に合うか」を見極めてほしい。</div>
+    <div><b><span class="mark">■</span> BEST BUY バッジ</b>価格・性能・将来性を総合して「いま買い（使い）」と編集部が判断したモデルに付与。迷ったらまずこれ。</div>
+  </div>
+  <div class="howto-note">※価格はすべて2026年6月時点の編集部調べ（目安）。為替レート・プラン改定により変動します。商用利用の可否は各サービスの最新規約を必ず確認してください。</div>
+</section>
+
+<!-- ============ BEST BUY 10 ============ -->
+<section class="feature" id="top10">
+  <div class="feature-band">
+    <span class="big en">BEST BUY 10</span>
+    <span class="ttl">2026年、これだけは押さえろ。</span>
+  </div>
+  <p class="feature-sub">本特集掲載74モデルの中から、編集部が「導入優先度・最強」と判断した10本を厳選。機材で言えば「最初に買うべき1台」だ。クリックで本誌の該当ページへ飛ぶ。</p>
+  <div class="top10" id="top10grid"></div>
+</section>
+
+<!-- ============ MAIN ============ -->
+<main id="main"></main>
+<div class="no-result hidden" id="noResult">該当するツールが見つかりません。検索条件を変えてみてください。</div>
+
+<footer>
+  <div class="f-title en">STAY TOOLED.</div>
+  <p>機材と同じで、AIツールも「持っている」だけでは音は出ない。スペック表はあくまで入口——本当に大事なのは、何を作りたいかだ。この特集が、あなたの制作環境のアップデートの一助になれば幸いである。手を動かせ。</p>
+  <div class="f-meta en">AI TOOLS CATALOG 2026 / GEAR SPECIAL ISSUE / EDITED WITH CLAUDE CODE / ALL TRADEMARKS BELONG TO THEIR OWNERS / PRICES AS OF JUNE 2026</div>
+</footer>
+
+<button class="totop en" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="トップへ">TOP</button>
+
+<script>
+const CATS = [
+  {id:"chat",    no:"01", en:"CHAT & THINKING",  ja:"AIチャット・思考支援", color:"var(--chat)",
+   lede:"すべての制作の起点となる「卓」のような存在。文章・企画・調査・相談——汎用チャットの選択が日々の作業効率を決定づける。今年は各社とも推論力と長文処理で激しく競り合っており、まさに群雄割拠の様相だ。"},
+  {id:"research",no:"02", en:"RESEARCH",         ja:"AI研究・情報収集", color:"var(--research)",
+   lede:"「それっぽい回答」ではなく出典と根拠で答えるリサーチ特化機。論文検索から資料の自動要約まで、情報収集のワークフローを根本から変えるツール群を検証した。"},
+  {id:"image",   no:"03", en:"IMAGE GENERATION", ja:"画像生成", color:"var(--image)",
+   lede:"芸術系の最高峰からロゴ・タイポ特化、アニメ系コミュニティまで完全に住み分けが進んだ。1本で済ませる時代は終わり、用途別に複数台を「ラック」に並べるのが2026年の常識である。"},
+  {id:"video",   no:"04", en:"VIDEO GENERATION", ja:"動画生成", color:"var(--video)",
+   lede:"今年最も進化の激しいジャンル。物理整合性・キャラ演技・カメラワークと、各モデルの個性がはっきり分かれてきた。数秒のクリップから映画級の演出まで、テキスト一発で動く時代だ。"},
+  {id:"anim",    no:"05", en:"ANIMATION",        ja:"アニメーション", color:"var(--anim)",
+   lede:"実写のアニメ変換、中割り自動生成、顔アニメ、モーション転写。アニメ制作のワークフローをピンポイントで省力化する専門機を集めた。OSS（オープンソース）率が高く、自作環境派には宝の山だ。"},
+  {id:"music",   no:"06", en:"MUSIC GENERATION", ja:"音楽生成", color:"var(--music)",
+   lede:"ボーカル入り楽曲もBGMもプロンプト一発。ここまで来たかと唸る品質だが、商用利用とライセンスの読み込みが機材選び以上に重要なジャンルでもある。規約は必ず原文を確認してほしい。"},
+  {id:"vocal",   no:"07", en:"SINGING VOICE",    ja:"歌声・ボーカル", color:"var(--vocal)",
+   lede:"AI歌唱は「打ち込み」から「演出」のフェーズへ。ブレス・しゃくり・ビブラートまで自動推論する時代になった。日本語表現の自然さと、DAWとの連携のしやすさを軸に選定している。"},
+  {id:"voice",   no:"08", en:"VOICE & SPEECH",   ja:"音声生成", color:"var(--voice)",
+   lede:"ナレーション・実況・キャラボイス。無料の国産定番から世界最高峰のクローン技術まで、しゃべる声の生成は完全に実用フェーズに入った。動画制作者は全機チェック推奨。"},
+  {id:"dev",     no:"09", en:"AI CODING",        ja:"AI開発", color:"var(--dev)",
+   lede:"コードはAIと書くのが標準になった。IDE一体型・ターミナル常駐のエージェント型・エディタ拡張型と方式が分かれ、開発スタイルとの相性で選ぶ時代。月額と従量課金の損益分岐も要チェックだ。"},
+  {id:"auto",    no:"10", en:"AUTOMATION",       ja:"AI自動化", color:"var(--auto)",
+   lede:"AIを「単発で使う」から「流れに組み込む」へ。ワークフロー自動化はガチ勢の必修科目だ。セルフホスト可否と料金体系（実行回数課金かオペレーション課金か）が選定の分かれ目になる。"},
+  {id:"hub",     no:"11", en:"PLATFORMS & HUBS", ja:"AI基盤・モデルハブ", color:"var(--hub)",
+   lede:"モデルを試す・つなぐ・動かすための土台。いわばパッチベイであり電源タップである。ここを押さえると全ジャンルの自由度が跳ね上がる。API派は全機導入でも損はない。"},
+  {id:"local",   no:"12", en:"LOCAL AI",         ja:"ローカルAI環境", color:"var(--local)",
+   lede:"クラウドに頼らず手元のGPUで回す。無制限・無検閲・ランニングコストほぼゼロ——自由を求める者の最終到達点だ。導入の敷居は高いが、得られるリターンは計り知れない。要VRAM、要気合い。"},
+];
+
+const AXES = ["品質","コスパ","手軽さ","拡張性"];
+
+const TOOLS = [
+// ============ 01 CHAT ============
+{cat:"chat", name:"ChatGPT", domain:"chatgpt.com", star:5, hot:true,
+ maker:"OpenAI", year:"2022年", env:"Web／iOS／Android／Win／Mac", price:"無料〜／Plus <b>20ドル</b>・Pro <b>200ドル</b>（月）",
+ lead:"総合力の王者。1台で何でもこなす「フラッグシップ・コンソール」",
+ review:"文章・企画・調査・画像生成・コード——あらゆる入力に破綻なく応える総合力は、依然として頭ひとつ抜けている。音声会話やプロジェクト機能、メモリーなど周辺装備の充実ぶりも王者の風格。迷ったらまずこれ、という結論は今年も変わらない。Pro帯の長考モードは重い思考タスクで真価を発揮する。",
+ pros:["何を投げても水準以上の回答が返る総合力","画像生成・音声・検索まで1台で完結"], cons:["人気ゆえ混雑時間帯はレスポンスが落ちることも"],
+ axes:[10,9,10,9], tags:["万能型","総合力No.1","画像生成も対応"]},
+{cat:"chat", name:"Claude", domain:"claude.ai", star:5, hot:true,
+ maker:"Anthropic", year:"2023年", env:"Web／iOS／Android／Win／Mac", price:"無料〜／Pro <b>20ドル</b>・Max <b>100ドル〜</b>（月）",
+ lead:"長文と構成力の実力派。「書きもの」が主戦場なら第一候補",
+ review:"長大な資料を読ませても文脈が崩れない処理能力と、文章の構成力・文体の品の良さで根強い支持を集める。脚本・設定資料・仕様書づくりの相棒としての評価は本誌でも最高クラス。Artifacts機能でコードやドキュメントをその場で組み上げる開発系の押し出しも強く、書く・考える・作るが高い次元で揃った1台だ。",
+ pros:["長文読解・長文出力の安定感は随一","自然で品のある日本語の文章力"], cons:["画像生成は非搭載。生成系は他機と併用前提"],
+ axes:[10,9,9,9], tags:["長文最強","脚本・設定資料","構成力"]},
+{cat:"chat", name:"Gemini", domain:"gemini.google.com", star:4,
+ maker:"Google", year:"2023年", env:"Web／iOS／Android", price:"無料〜／Google AI Pro <b>約2,900円</b>（月）",
+ lead:"Googleエコシステムとの統合が武器。マルチモーダルの優等生",
+ review:"YouTube動画の要約、Gmail・ドキュメント連携、超長文コンテキストと、Google製ならではの足回りの良さが光る。画像・動画・音声を区別なく扱うマルチモーダル性能は世代を追うごとに着実に向上しており、無料枠の太さも魅力。Googleサービスに浸かっているユーザーほど導入効果が大きい。",
+ pros:["動画・画像を含む資料の読解力","Googleサービスとのシームレス連携"], cons:["回答の個性はやや薄め。尖った文体は苦手"],
+ axes:[9,9,9,8], tags:["Google製","長文読解","マルチモーダル"]},
+{cat:"chat", name:"Grok", domain:"grok.com", star:3,
+ maker:"xAI", year:"2023年", env:"Web／iOS／Android／X内", price:"無料枠あり／SuperGrok <b>30ドル</b>（月）",
+ lead:"X直結のリアルタイム性能。「いま」を訊くならこの1台",
+ review:"X（旧Twitter）のタイムラインと直結し、トレンドや速報など鮮度勝負の質問に強い異色機。検閲少なめの応答スタイルも独特の持ち味で、他機が口ごもる話題にも切り込んでくる。汎用性能も世代更新で着実に底上げされており、サブ機として面白いポジションにいる。",
+ pros:["リアルタイム情報の取り込みはほぼ独壇場","歯に衣着せぬ応答キャラクター"], cons:["事実関係の裏取りは他機より慎重に"],
+ axes:[8,7,8,7], tags:["X連携","リアルタイム情報"]},
+{cat:"chat", name:"Perplexity", domain:"perplexity.ai", star:4,
+ maker:"Perplexity AI", year:"2022年", env:"Web／iOS／Android／Mac／Win", price:"無料〜／Pro <b>20ドル</b>（月）",
+ lead:"出典付きで答えるAI検索。「ググる」の置き換え第一候補",
+ review:"質問に対しWeb検索を即時に走らせ、出典リンク付きで回答をまとめる構成は、情報収集の即戦力として完成度が高い。複数のフロンティアモデルを切り替えられるPro枠もお得感あり。日々の調べものを置き換える「検索の新標準」として、ブラウザの定位置を確保しつつある。",
+ pros:["全回答に出典が付くため裏取りが速い","Proは複数の最上位モデルを選択可"], cons:["創作・長文執筆は専業チャット機に分がある"],
+ axes:[8,9,10,7], tags:["AI検索","出典付き","情報収集"]},
+{cat:"chat", name:"Poe", domain:"poe.com", star:3,
+ maker:"Quora", year:"2023年", env:"Web／iOS／Android／Mac／Win", price:"無料〜／<b>19.99ドル</b>（月）",
+ lead:"主要モデルを1サブスクで横断。比較試聴用の「セレクター」",
+ review:"GPT系・Claude系・Gemini系・画像系まで、各社のモデルをひとつの窓口とポイント制で使い回せるアグリゲーター。同じプロンプトをモデル間で比較する「試聴」用途に滅法強い。各社に個別課金する前のお試し環境として、また自作ボット公開の場としても使い出がある。",
+ pros:["1契約で多社のモデルを横断できる","モデル比較・検証が圧倒的にラク"], cons:["ポイント制のため重いモデルの多用は割高に"],
+ axes:[7,8,9,7], tags:["マルチAI","モデル比較"]},
+{cat:"chat", name:"Le Chat", domain:"mistral.ai", star:3,
+ maker:"Mistral AI（仏）", year:"2023年", env:"Web／iOS／Android", price:"無料〜／Pro <b>約15ドル</b>（月）",
+ lead:"欧州発の俊足モデル。軽快なレスポンスが身上",
+ review:"フランスMistral製。応答速度の速さと軽快な使用感が最大の持ち味で、サクサク往復する壁打ち用途に向く。欧州系らしくデータ主権への配慮も売りのひとつ。最上位勢と比べると重厚な推論では一歩譲るが、無料枠の気前の良さも含め「2台目」として優秀だ。",
+ pros:["体感速度はトップクラス","無料枠が太く気軽に使える"], cons:["複雑な長考タスクは最上位勢に一歩譲る"],
+ axes:[7,9,9,7], tags:["高速","軽量","Mistral"]},
+
+// ============ 02 RESEARCH ============
+{cat:"research", name:"NotebookLM", domain:"notebooklm.google.com", star:5,
+ maker:"Google", year:"2023年", env:"Web／iOS／Android", price:"無料〜／Pro（Google AIプラン内）",
+ lead:"手持ち資料が「専属解説者」になる。研究ノートの革命機",
+ review:"PDF・スライド・動画・URLを読み込ませると、その資料だけを根拠に答えるAIノートが出来上がる。ハルシネーションを資料内に封じ込める設計が秀逸で、出典箇所へのジャンプも快適。資料を対話形式の音声番組に変換する音声概要（AIポッドキャスト）は一度聴くと手放せない飛び道具だ。",
+ pros:["回答の根拠が常に手元資料に紐づく","資料→音声番組の自動変換が強力"], cons:["読み込ませた資料の外側は答えない（仕様）"],
+ axes:[9,10,9,8], tags:["資料読み込み","自動要約","AIポッドキャスト"]},
+{cat:"research", name:"Elicit", domain:"elicit.com", star:4,
+ maker:"Elicit", year:"2021年", env:"Web", price:"無料〜／Plus <b>12ドル</b>（月）",
+ lead:"論文検索のド定番。リサーチクエスチョンから一直線",
+ review:"研究上の問いを投げると関連論文を引き当て、各論文の要点・手法・サンプルサイズを表形式で並べて比較できる。文献レビューの初動を数日から数時間に圧縮する実力は本物で、研究者・大学院生の定番装備になった。要約の精度も年々向上している。",
+ pros:["論文の要点を表で横断比較できる","システマティックレビューの初動が爆速に"], cons:["日本語文献のカバレッジは限定的"],
+ axes:[8,8,8,7], tags:["論文検索","文献調査"]},
+{cat:"research", name:"Consensus", domain:"consensus.app", star:4,
+ maker:"Consensus", year:"2022年", env:"Web／iOS", price:"無料〜／Premium <b>約12ドル</b>（月）",
+ lead:"「科学的にどうなの？」に論文ベースで即答",
+ review:"質問に対し学術論文を横断検索し、賛否のコンセンサス（合意度）をメーター表示する設計が分かりやすい。健康・教育・経済など、世間の俗説を一次研究で検証したいときに頼れる相棒だ。エビデンスの質まで考慮した表示で、リテラシー教育の教材としても優秀。",
+ pros:["賛否の合意度が一目で分かるメーター表示","回答がすべて査読論文に紐づく"], cons:["分野によっては収録論文が手薄"],
+ axes:[8,8,9,6], tags:["学術論文","エビデンス検索"]},
+{cat:"research", name:"SciSpace", domain:"scispace.com", star:3,
+ maker:"SciSpace", year:"2021年", env:"Web", price:"無料〜／Premium <b>約12ドル</b>（月）",
+ lead:"難解論文の「翻訳機」。読解の時短に効く",
+ review:"PDFの論文を読み込ませ、分からない段落や数式を選択して「ここを説明して」と訊ける読解支援機。専門外の論文を読む際の心理的ハードルを大きく下げてくれる。関連論文の探索やAIライティング支援まで一通り揃っており、論文ワークフローの入口として手頃だ。",
+ pros:["選択箇所をその場で噛み砕いて解説","専門外の論文読解が一気にラクに"], cons:["深い解釈は原文の精読と併用が前提"],
+ axes:[7,8,9,6], tags:["論文解説","読解支援"]},
+{cat:"research", name:"Research Rabbit", domain:"researchrabbit.ai", star:3,
+ maker:"Research Rabbit", year:"2021年", env:"Web", price:"<b>無料</b>",
+ lead:"論文の系譜をマップで可視化。芋づる式探索の専用機",
+ review:"起点となる論文を登録すると、引用・被引用のネットワークをグラフで可視化し、関連研究を芋づる式に辿れる。「この分野の地図が欲しい」というニーズにピンポイントで応える専用機で、完全無料なのも驚き。Zotero連携で文献管理ともつながる。",
+ pros:["引用ネットワークの可視化が直感的","全機能無料という男前な価格設定"], cons:["要約・執筆支援は守備範囲外"],
+ axes:[7,10,7,6], tags:["論文マップ","引用ネットワーク"]},
+
+// ============ 03 IMAGE ============
+{cat:"image", name:"ChatGPT Images", domain:"openai.com", star:5,
+ maker:"OpenAI", year:"2024年", env:"ChatGPT内（Web／アプリ）", price:"ChatGPTプラン内（無料枠あり）",
+ lead:"日本語の指示と文字描画に強い。「伝わる画像」の決定版",
+ review:"会話の文脈を理解したまま画像を生成・修正できる統合型ならではの強みが光る。特筆すべきは日本語テキストの描画精度と指示追従性で、ポスター・資料・サムネイルなど「文字の入る実用画像」で頭ひとつ抜けた。対話で詰めていく制作フローは一度慣れると戻れない。",
+ pros:["日本語の文字入れ精度はトップクラス","会話しながら修正を重ねられる"], cons:["芸術的な画作りの極みはMidjourneyに譲る"],
+ axes:[9,9,10,8], tags:["日本語に強い","文字描画","ポスター向き"]},
+{cat:"image", name:"Midjourney", domain:"midjourney.com", star:5,
+ maker:"Midjourney", year:"2022年", env:"Web／Discord", price:"<b>10〜120ドル</b>（月）",
+ lead:"芸術性の最高峰。「絵として美しい」を求めるならまずこれ",
+ review:"光・質感・構図のセンスは依然として業界の基準器。デフォルトで出てくる画の「画力」が他と一線を画す。スタイルリファレンスやパーソナライズ機能で自分好みの絵柄を育てる楽しさもあり、ビジュアル主導の制作者なら契約して損のない1台。Webエディタの整備で操作性も大幅に改善した。",
+ pros:["デフォルト出力の美しさは別格","スタイル制御・画風育成の奥深さ"], cons:["無料枠なし。完全サブスク制"],
+ axes:[10,8,8,8], tags:["芸術性最高峰","ハイクオリティ"]},
+{cat:"image", name:"FLUX", domain:"bfl.ai", star:4,
+ maker:"Black Forest Labs（独）", year:"2024年", env:"API／各種サービス／ローカル（要GPU）", price:"オープンウェイト版<b>無料</b>／API従量",
+ lead:"オープン系の本命。クラウドでもローカルでも回せる二刀流",
+ review:"Stable Diffusionの元開発陣が立ち上げたBlack Forest Labs製。写実性とプロンプト追従の高さでオープン系の頂点に立つ。商用APIと、手元のGPUで動かせるオープンウェイト版の二段構えが最大の魅力で、ComfyUI勢の標準モデルとしての地位も確立。編集特化のKontext系列も強力だ。",
+ pros:["オープンウェイトでローカル運用可能","写実系の品質はオープン勢で最高峰"], cons:["ローカル運用は相応のVRAMが必要"],
+ axes:[9,9,6,10], tags:["高品質","ローカル運用可","オープン系"]},
+{cat:"image", name:"Ideogram", domain:"ideogram.ai", star:4,
+ maker:"Ideogram", year:"2023年", env:"Web／iOS", price:"無料〜／<b>8ドル〜</b>（月）",
+ lead:"ロゴとタイポグラフィの専門機。文字入りデザインの切り札",
+ review:"画像内テキストの描画精度に全振りした個性派。ロゴ・タイトル・バナーなど「文字が主役」の制作物で異彩を放つ。レイアウトのデザインセンスも良好で、ラフ案の量産機としてデザイナーの現場投入が進む。キャンバス機能で生成後の編集まで面倒を見てくれるのもありがたい。",
+ pros:["英字タイポの正確さは専業ならでは","ロゴ・バナーのラフ出しが高速化"], cons:["日本語文字の描画はまだ発展途上"],
+ axes:[8,9,9,7], tags:["ロゴ","タイポグラフィ"]},
+{cat:"image", name:"Recraft", domain:"recraft.ai", star:4,
+ maker:"Recraft", year:"2023年", env:"Web", price:"無料〜／<b>12ドル〜</b>（月）",
+ lead:"デザイナー向けの生成スタジオ。ベクター対応が決め手",
+ review:"SVGベクター形式での生成に対応する数少ない1台で、ロゴ・アイコン・イラスト素材を「あとから編集できる形」で出力できるのが決定的な強み。ブランドのスタイルを登録して統一感のある素材を量産するワークフローは、現場のデザイナーの発想で設計されている。",
+ pros:["SVGベクター出力でそのまま実務投入可","スタイル統一機能でブランド素材を量産"], cons:["芸術系の一点物はMidjourney系が優位"],
+ axes:[8,8,8,8], tags:["デザイン向き","ベクター"]},
+{cat:"image", name:"Leonardo AI", domain:"leonardo.ai", star:3,
+ maker:"Leonardo.Ai（豪）", year:"2022年", env:"Web／iOS／Android", price:"無料〜／<b>12ドル〜</b>（月）",
+ lead:"ゲームアート方面の人気機。アセット量産と好相性",
+ review:"ゲームのコンセプトアート・アイテム・背景素材の量産を得意とするプラットフォーム。学習済みスタイルモデルの品揃えが豊富で、世界観を揃えた素材展開がやりやすい。Canvasでの加筆修正、リアルタイム生成など機能の足し算に積極的で、毎日の無料クレジットも遊びやすい。",
+ pros:["ゲーム系アセットのスタイル展開が豊富","毎日回復する無料クレジット"], cons:["多機能ゆえUIの情報量が多く最初は迷う"],
+ axes:[8,8,7,8], tags:["ゲームアート","アセット制作"]},
+{cat:"image", name:"Adobe Firefly", domain:"adobe.com", star:4,
+ maker:"Adobe", year:"2023年", env:"Web／Photoshop等Adobe製品内", price:"Adobeプラン内／単体プランあり",
+ lead:"権利クリアの安心設計。商用案件の「保険」が効く1台",
+ review:"学習データの権利処理を明確にした「商用安全設計」が最大の売り。Photoshopの生成塗りつぶしをはじめAdobe製品群への統合が深く、既存のデザインワークフローに違和感なく溶け込む。クライアントワークで出自を問われる場面では、この安心感が何よりのスペックになる。",
+ pros:["権利関係がクリアで商用案件に強い","Photoshop統合の生成塗りつぶしが実用的"], cons:["生成の自由度・尖り具合は専業機に譲る"],
+ axes:[8,7,9,8], tags:["Adobe連携","商用向き"]},
+{cat:"image", name:"SeaArt AI", domain:"seaart.ai", star:3,
+ maker:"SeaArt", year:"2023年", env:"Web／iOS／Android", price:"無料〜／サブスクあり",
+ lead:"アニメ系イラストの人気コミュニティ型サービス",
+ review:"アニメ・イラスト系のモデルとLoRAを豊富に取り揃えたコミュニティ型生成サービス。他ユーザーの作品からプロンプトとレシピを丸ごと参照できるため、上達の踏み台として優秀だ。ブラウザだけでControlNetなどの本格機能まで触れる手軽さは、ローカル環境構築前の入門機に最適。",
+ pros:["アニメ系モデルの品揃えが豊富","他者のレシピを参照して学べる"], cons:["混雑時は生成待ちが発生しがち"],
+ axes:[7,8,9,7], tags:["アニメ系","コミュニティ"]},
+{cat:"image", name:"Tensor.Art", domain:"tensor.art", star:3,
+ maker:"Tensor.Art", year:"2023年", env:"Web", price:"無料〜／サブスクあり",
+ lead:"モデル共有型プラットフォーム。多彩なスタイルの試着室",
+ review:"コミュニティが投稿した膨大なモデル・LoRAをブラウザ上でそのまま試せる「試着室」的プラットフォーム。最新モデルの取り込みが早く、話題のスタイルをいち早く体験できる。オンラインでのLoRA学習にも対応し、ローカルGPUなしでも自分の絵柄づくりに踏み込める。",
+ pros:["話題の新モデルへの対応が早い","オンラインでLoRA学習まで可能"], cons:["品質はモデル選び次第で振れ幅が大きい"],
+ axes:[7,8,8,8], tags:["モデル共有","スタイル多彩"]},
+{cat:"image", name:"Civitai", domain:"civitai.com", star:4,
+ maker:"Civitai", year:"2022年", env:"Web", price:"無料（Buzz課金あり）",
+ lead:"LoRA・モデルの集積地。ローカル生成勢の「楽器店」",
+ review:"Stable Diffusion系・FLUX系のモデルとLoRAが集まる世界最大級のハブで、ローカル生成勢にとっては楽器店であり聖地である。作例画像から生成パラメータを丸ごと確認できるため、レシピ研究の場としても一級。ここを巡回するだけでローカル生成シーンの最前線が把握できる。",
+ pros:["モデル・LoRAの物量は世界最大級","作例のパラメータを丸ごと参照可能"], cons:["玉石混交ゆえ目利きとゾーニング設定は必須"],
+ axes:[8,10,7,10], tags:["LoRA","モデル配布","聖地"]},
+
+// ============ 04 VIDEO ============
+{cat:"video", name:"Google Veo", domain:"deepmind.google", star:5, hot:true,
+ maker:"Google DeepMind", year:"2024年", env:"Gemini／Flow／API", price:"Google AI Pro／Ultraプラン内",
+ lead:"動画生成の現在最高峰。音まで出る「完パケ」志向",
+ review:"物理挙動の整合性、プロンプト追従、そして映像と同期した効果音・セリフの同時生成——総合点で現在の頂点に立つ。1人の人間が「画と音の揃ったカット」を一発出しできる衝撃は大きい。映像制作ツールFlowとの連携でシーン単位の構成まで面倒を見る、Googleの本気が詰まった1台だ。",
+ pros:["映像と音声の同時生成に対応","物理・構図の破綻が圧倒的に少ない"], cons:["本格運用は上位プラン前提でコスト高め"],
+ axes:[10,7,8,8], tags:["最高峰クラス","Google","音声同時生成"]},
+{cat:"video", name:"Kling AI", domain:"klingai.com", star:5, hot:true,
+ maker:"Kuaishou（快手）", year:"2024年", env:"Web／アプリ", price:"無料枠〜／<b>10ドル〜</b>（月）",
+ lead:"キャラクター演技の名手。人物が「芝居」をする",
+ review:"人物の表情・仕草・感情表現のリアリティで一目置かれる中国Kuaishou製。キャラクターが画面の中で「芝居」をする感覚は本機ならではだ。リップシンクやモーション制御など演出装備も厚く、ストーリーものの映像制作で指名買いされる存在。無料枠で実力を確かめられるのもうれしい。",
+ pros:["人物の演技・感情表現は随一","リップシンク等の演出機能が充実"], cons:["混雑時の生成待ち時間は覚悟したい"],
+ axes:[10,9,8,8], tags:["キャラ演技","人物表現"]},
+{cat:"video", name:"Runway", domain:"runwayml.com", star:4,
+ maker:"Runway", year:"2018年", env:"Web／iOS", price:"無料枠〜／<b>15ドル〜</b>（月）",
+ lead:"映像制作の老舗にして定番。プロのワークフローに寄り添う",
+ review:"AI映像ツールの草分けであり、生成だけでなく編集・カメラ制御・モーションブラシまで含めた「制作環境」として設計されているのが他機との違い。Gen-4系列でキャラクターと場面の一貫性が大きく向上し、複数カットで同一人物を保つ実戦的な使い方が現実になった。映画業界との協業実績も信頼の証だ。",
+ pros:["カット間のキャラ一貫性に強い","編集・演出まで含むプロ向け設計"], cons:["クレジット消費が速く本格運用は中位プラン以上"],
+ axes:[9,7,8,9], tags:["映像制作定番","プロ向け"]},
+{cat:"video", name:"Sora", domain:"sora.com", star:4,
+ maker:"OpenAI", year:"2024年", env:"Web／iOS（ChatGPTプラン内）", price:"ChatGPT Plus／Pro内",
+ lead:"世界観の構築力で魅せるOpenAIの動画モデル",
+ review:"プロンプトから「世界ごと」立ち上げる構成力が持ち味のOpenAI製。ストーリーボード機能でカットを並べる編集体験や、自分の分身を登場させるカメオ機能など、SNS的な遊びの設計も独特だ。ChatGPT課金勢ならそのまま使い始められる導入の低さも強みで、動画生成の裾野を一気に広げた。",
+ pros:["ChatGPTプランでそのまま使える","世界観・空気感の表現が個性的"], cons:["細かいカメラ・動作制御は専業機に一歩譲る"],
+ axes:[9,8,9,7], tags:["OpenAI","動画モデル"]},
+{cat:"video", name:"Hailuo AI", domain:"hailuoai.video", star:4,
+ maker:"MiniMax", year:"2024年", env:"Web", price:"無料枠〜／<b>15ドル〜</b>（月）",
+ lead:"映画風のルックが得意。シネマティック専門の照明部",
+ review:"ライティングと色のまとまりに「映画の画」の風格があるMiniMax製。被写界深度やレンズ感の演出が巧みで、シネマティックなショットを狙うときの選択肢として常に名前が挙がる。人物のダイナミックな動きにも強く、無料枠でそのルックを体感してから判断しても遅くない。",
+ pros:["映画的なライティングと色設計","ダイナミックな人物アクション"], cons:["長尺・複雑な構成は複数カット合成が前提"],
+ axes:[9,8,8,7], tags:["映画風","シネマティック"]},
+{cat:"video", name:"PixVerse", domain:"pixverse.ai", star:3,
+ maker:"AIsphere", year:"2023年", env:"Web／iOS／Android", price:"無料枠〜／<b>10ドル〜</b>（月）",
+ lead:"SNS向き短尺の量産機。エフェクトの引き出しが楽しい",
+ review:"ワンタップで適用できるエフェクトテンプレートを豊富に揃え、SNS向けの短尺動画づくりに振り切った設計が小気味よい。スマホアプリの完成度が高く、思いついてから投稿までの速度はジャンル随一。バズ動画の文法を熟知したテンプレート群は、眺めるだけでもネタ帳になる。",
+ pros:["テンプレートで即戦力動画が作れる","スマホ完結のスピード感"], cons:["精密な演出制御を求める用途には不向き"],
+ axes:[7,8,10,6], tags:["SNS向き","手軽"]},
+{cat:"video", name:"Luma Dream Machine", domain:"lumalabs.ai", star:4,
+ maker:"Luma AI", year:"2024年", env:"Web／iOS", price:"無料枠〜／<b>10ドル〜</b>（月）",
+ lead:"カメラワークの表現力で勝負。「動きのある画」の専門家",
+ review:"3D技術出身のLuma AIらしく、空間を把握したダイナミックなカメラワークが最大の武器。始点と終点の画像を指定するキーフレーム生成も直感的で、イメージボードから動画コンテへの橋渡しがスムーズだ。対話しながら映像を練り上げるUIも先進的で、触っていて楽しい1台。",
+ pros:["空間性のあるカメラワーク表現","キーフレーム指定の直感的な制御"], cons:["人物の細かい芝居はKlingに分がある"],
+ axes:[8,8,8,7], tags:["カメラワーク","ダイナミック"]},
+{cat:"video", name:"Pika", domain:"pika.art", star:3,
+ maker:"Pika", year:"2023年", env:"Web／iOS", price:"無料枠〜／<b>10ドル〜</b>（月）",
+ lead:"アイデアを即・動画に。発想勝負のエフェクト工房",
+ review:"被写体を膨らませたり潰したり溶かしたりする「Pikaffects」をはじめ、発想一発の飛び道具的エフェクトを次々投入してくる楽しい1台。ミーム的映像やSNSのフックづくりにおける瞬発力はジャンル屈指だ。本格映像の主力機というより、引き出しに常備しておきたい変化球担当。",
+ pros:["唯一無二の変形系エフェクト群","アイデア出しの瞬発力"], cons:["リアル志向の長尺制作には不向き"],
+ axes:[7,8,9,6], tags:["短尺向き","スピード感"]},
+{cat:"video", name:"Vidu", domain:"vidu.com", star:3,
+ maker:"ShengShu Technology", year:"2024年", env:"Web", price:"無料枠〜／<b>8ドル〜</b>（月）",
+ lead:"急成長中の伏兵。参照キャラの一貫性に妙あり",
+ review:"清華大学系のShengShu Technologyが手がける中国系新興勢。複数の参照画像からキャラクターや小物の一貫性を保って生成する機能に独自の強みがあり、アニメ調の表現でも評価が高い。生成速度も俊敏で、価格も含めてコスパ枠の有力候補。今後の世代更新から目が離せない。",
+ pros:["参照画像によるキャラ一貫性保持","アニメ調表現と生成速度"], cons:["情報・作例がまだ中国語圏中心"],
+ axes:[8,9,8,7], tags:["中国系新興","急成長"]},
+
+// ============ 05 ANIM ============
+{cat:"anim", name:"DomoAI", domain:"domoai.app", star:4,
+ maker:"DomoAI", year:"2023年", env:"Web／Discord", price:"<b>10ドル〜</b>（月）",
+ lead:"実写→アニメ変換の定番機。スタイル変換ならまず試せ",
+ review:"実写映像やイラストをアニメ調・3D調など多彩なスタイルに変換する専門機。スタイルの選択肢が豊富で、ダンス動画のアニメ化のような定番用途では安定した結果を返す。Discordから手軽に試せる導入の低さも人気の理由で、スタイル変換の入門機として最初に名前が挙がる存在だ。",
+ pros:["変換スタイルの選択肢が豊富","Discordから気軽に試せる"], cons:["元映像の質に仕上がりが大きく依存"],
+ axes:[8,8,9,6], tags:["アニメ変換","スタイル変換"]},
+{cat:"anim", name:"AnimateDiff", domain:"github.com", link:"https://github.com/guoyww/AnimateDiff", star:4,
+ maker:"OSS（Yuwei Guo et al.）", year:"2023年", env:"ローカル（要GPU）／ComfyUI等", price:"<b>無料</b>（OSS）",
+ lead:"SDを「動かす」ローカル勢の必修モジュール",
+ review:"Stable Diffusion系モデルにモーションモジュールを差し込み、静止画モデルの絵柄のまま動画を生成するOSSの金字塔。手持ちのLoRAやチェックポイントの画風で動かせるのが商用サービスにない決定的な強みだ。ComfyUIワークフローとの組み合わせで表現の幅は無限大。ローカル動画生成の教科書として今も現役である。",
+ pros:["手持ちモデルの絵柄のまま動画化","無料・無制限・改造自由"], cons:["環境構築とワークフロー学習は必須"],
+ axes:[7,10,3,10], tags:["Stable Diffusion","ローカル動画"]},
+{cat:"anim", name:"ToonCrafter", domain:"github.com", link:"https://github.com/Doubiiu/ToonCrafter", star:3,
+ maker:"OSS（CUHK等研究チーム）", year:"2024年", env:"ローカル（要GPU）", price:"<b>無料</b>（OSS）",
+ lead:"原画と原画の間を埋める「中割り」自動生成の研究株",
+ review:"2枚の原画から中間フレームを生成的に補間する、アニメ制作の核心「中割り」に挑むOSS。従来の機械的補間と違い、隠れた部分の動きまで推論して描き起こすアプローチが画期的だ。研究段階ゆえ歩留まりはまだ発展途上だが、作画工程の未来を占う技術として要マークの1本。",
+ pros:["生成的な中割りという未来の作画支援","アニメ特化の補間アプローチ"], cons:["実戦投入には歩留まりの見極めが必要"],
+ axes:[6,10,3,8], tags:["中割り生成","作画支援"]},
+{cat:"anim", name:"LivePortrait", domain:"github.com", link:"https://github.com/KwaiVGI/LivePortrait", star:4,
+ maker:"OSS（Kuaishou）", year:"2024年", env:"ローカル（要GPU）／ComfyUI等", price:"<b>無料</b>（OSS）",
+ lead:"1枚の顔写真が表情豊かに動き出す。顔アニメの即戦力",
+ review:"1枚の顔画像に、別撮りした動画の表情・目線・口の動きを転写するKuaishou発のOSS。動作が軽快で品質も高く、キャラクターを「しゃべらせる」用途の即戦力として一気に普及した。VTuber的な用途からアニメキャラの表情付けまで応用範囲が広く、ComfyUI統合で動画パイプラインにも組み込める。",
+ pros:["軽快な動作と高品質な表情転写","イラスト・アニメ顔にも応用可"], cons:["極端なアングルや手の演技は守備範囲外"],
+ axes:[8,10,5,9], tags:["顔アニメ","表情転写"]},
+{cat:"anim", name:"MimicMotion", domain:"github.com", link:"https://github.com/Tencent/MimicMotion", star:3,
+ maker:"OSS（Tencent）", year:"2024年", env:"ローカル（要GPU）", price:"<b>無料</b>（OSS）",
+ lead:"人物の動きを丸ごと転写するモーションコピー機",
+ review:"参照動画の全身モーションを、1枚の人物画像に転写して動画化するTencent発のOSS。ダンスやポーズ動画を別キャラクターで再現する用途で重宝され、長尺生成への対応も特徴だ。手指の破綻対策など細部の詰めも研究が進む。ローカルのモーション転写枠として押さえておきたい。",
+ pros:["全身モーションの転写に対応","比較的長尺の生成が可能"], cons:["高解像度運用は相応のVRAMを要求"],
+ axes:[7,10,3,8], tags:["モーション転写","人物動作"]},
+{cat:"anim", name:"Viggle", domain:"viggle.ai", star:3,
+ maker:"Viggle AI", year:"2024年", env:"Web／Discord／アプリ", price:"無料枠〜／<b>10ドル〜</b>（月）",
+ lead:"キャラを踊らせるミーム製造機。実は技術も本格派",
+ review:"キャラクター画像とダンス動画を渡すだけで「そのキャラが踊る」動画が完成する手軽さでバズを連発した1台。裏側は3D理解に基づく本格的なキャラクターアニメーション技術で、グリーンバック出力など実用機能も装備する。ミーム用途で消費するには惜しい、合成素材工場としての実力派だ。",
+ pros:["画像+動画だけの圧倒的手軽さ","グリーンバック出力で合成に強い"], cons:["細部の品質はガチ合成用途には一歩足りず"],
+ axes:[7,8,10,6], tags:["ダンス生成","ミーム"]},
+
+// ============ 06 MUSIC ============
+{cat:"music", name:"Suno", domain:"suno.com", star:5,
+ maker:"Suno", year:"2023年", env:"Web／iOS／Android", price:"無料〜／Pro <b>10ドル</b>（月）",
+ lead:"AI作曲ブームの火付け役。歌モノ一発生成の代名詞",
+ review:"スタイル指定と歌詞からボーカル入りフル尺楽曲を生成する体験は、初見の衝撃から実用の段階へ進んだ。日本語歌唱の自然さも世代を追うごとに向上し、カスタムモードでの作り込み、パート差し替えなど制作機能も着実に拡充。「とりあえず曲の形にする」速度では並ぶものがない。商用利用は有料プラン前提なので規約確認を忘れずに。",
+ pros:["歌詞→フル尺楽曲の生成速度と完成度","日本語ボーカルの自然さが向上中"], cons:["商用利用は有料プラン+規約確認が前提"],
+ axes:[9,9,10,7], tags:["ボーカル曲","作詞作曲"]},
+{cat:"music", name:"Udio", domain:"udio.com", star:4,
+ maker:"Udio", year:"2024年", env:"Web", price:"無料〜／<b>10ドル</b>（月）",
+ lead:"音質志向の本格派。Sunoの最大のライバル",
+ review:"元Google DeepMindの研究者らが立ち上げた、楽曲品質の高さで評価されるSunoの好敵手。特にボーカルの質感と楽器の分離感に「音楽として聴ける」説得力がある。曲の一部を指定して再生成するリミックス系の編集機能も強く、じっくり1曲を練り上げる制作スタイルと相性が良い。",
+ pros:["ボーカル・楽器の音質に説得力","部分再生成で曲を練り込める"], cons:["権利関係の動向は継続的にウォッチを"],
+ axes:[9,8,8,7], tags:["高品質","本格志向"]},
+{cat:"music", name:"AIVA", domain:"aiva.ai", star:3,
+ maker:"AIVA Technologies（ルクセンブルク）", year:"2016年", env:"Web／デスクトップ", price:"無料〜／<b>約11ユーロ〜</b>（月）",
+ lead:"劇伴・クラシック系の老舗。MIDIで渡せる職人気質",
+ review:"2016年から続く老舗で、クラシック・劇伴・環境音楽の作曲に強みを持つ。最大の美点は生成結果をMIDIでエクスポートできることで、AIの出力を「素材」としてDAWで本格的に編曲し直すプロのワークフローに応える。歌モノ全盛の中、インスト劇伴特化という立ち位置が逆に貴重だ。",
+ pros:["MIDI出力でDAW編集に直結","劇伴・クラシック系の様式感"], cons:["ボーカル曲・流行ジャンルは守備範囲外"],
+ axes:[7,8,8,8], tags:["BGM特化","劇伴","MIDI出力"]},
+{cat:"music", name:"Soundraw", domain:"soundraw.io", star:4,
+ maker:"SOUNDRAW（日本）", year:"2020年", env:"Web", price:"<b>月額1,990円〜</b>",
+ lead:"商用利用に強い国産BGM工場。ライセンス明快が正義",
+ review:"日本発のBGM生成サービスで、最大の武器はライセンス設計の明快さ。生成した楽曲を動画・配信・広告に使う際の権利関係が分かりやすく、「安心して使える」ことが実務では何よりのスペックになる。ジャンル・ムード・長さを指定してパート単位で調整するUIも実用本位で、動画制作者の定番装備だ。",
+ pros:["商用ライセンスが明快で実務向き","パート単位の調整で尺合わせが容易"], cons:["歌モノ生成は守備範囲外"],
+ axes:[7,8,9,7], tags:["商用利用しやすい","国産","BGM"]},
+{cat:"music", name:"Boomy", domain:"boomy.com", star:3,
+ maker:"Boomy", year:"2019年", env:"Web", price:"無料〜／<b>10ドル〜</b>（月）",
+ lead:"とにかく即生成。スケッチ用の「お手軽シーケンサー」",
+ review:"数クリックで1曲が完成する手軽さに全振りしたサービス。音楽理論ゼロでも触れる敷居の低さと、作った曲をストリーミング配信に乗せられる仕組みがユニークだ。作り込みには向かないが、アイデアスケッチや「AI作曲とは何か」を体験する入門機としての存在価値は揺るがない。",
+ pros:["数クリックで曲が完成する手軽さ","配信リリースまでの導線がある"], cons:["細かな作り込み・編集には不向き"],
+ axes:[6,8,10,5], tags:["即生成","お手軽"]},
+
+// ============ 07 VOCAL ============
+{cat:"vocal", name:"Synthesizer V", domain:"dreamtonics.com", star:5,
+ maker:"Dreamtonics（日本）", year:"2018年", env:"Win／Mac／Linux", price:"Studio Pro<b>買い切り</b>＋歌声DB別売（各1万円前後）",
+ lead:"AI歌唱の最高峰。人間と聴き分けられない域へ",
+ review:"ブレス・しゃくり・ビブラートまでAIが自動推論する歌唱表現は、もはや「打ち込みの声」ではない。日英中対応のクロスリンガル合成、ラップ対応と機能面も最先端を走る。買い切り+歌声データベース別売という伝統的な音楽ソフトの売り方も、DTM勢には馴染み深く好印象。AI歌唱の基準器として本誌は文句なしの★5を進呈する。",
+ pros:["人間と聴き分け困難な歌唱リアリティ","買い切り型でランニングコスト不要"], cons:["歌声DBを揃えると初期投資は嵩む"],
+ axes:[10,8,7,9], tags:["AI歌唱最強候補","リアル歌声","DTM"]},
+{cat:"vocal", name:"ACE Studio", domain:"acestudio.ai", star:4,
+ maker:"ACE Studio", year:"2023年", env:"Win／Mac", price:"サブスク <b>約10ドル〜</b>（月）",
+ lead:"多彩なAIボイスを操る歌声合成スタジオ",
+ review:"多数のAIシンガーを切り替え、声色をブレンドして理想のボーカルを設計できる歌声合成スタジオ。特に英語・中国語ボーカルの表現力に定評があり、洋楽志向の制作者から支持を集める。自分の歌声からAIシンガーを作る機能も搭載し、「歌声をデザインする」という新しい制作体験を提示している。",
+ pros:["複数ボイスのブレンドで声を設計","英語ボーカルの表現力"], cons:["日本語の細かなニュアンスはSynthVに一歩"],
+ axes:[9,8,7,8], tags:["英語に強い","歌声合成","ボイスブレンド"]},
+{cat:"vocal", name:"VoiSona", domain:"voisona.com", star:4,
+ maker:"テクノスピーチ（日本）", year:"2022年", env:"Win／Mac（プラグイン対応）", price:"無料プランあり／月額サブスク",
+ lead:"日本語歌唱の自然さで勝負する国産有力株",
+ review:"名古屋工業大学系の技術をルーツに持つテクノスピーチ製。日本語歌唱の発音とニュアンスの自然さに定評があり、DAWにプラグインとして挿せる設計が国産らしい実務目線だ。基本無料で始められる敷居の低さと、知声をはじめ個性あるボイスライブラリ展開で、国産AI歌唱の有力株として地歩を固めている。",
+ pros:["日本語歌唱の自然な発音とニュアンス","DAWプラグインとして動作"], cons:["ボイスの選択肢はまだ発展途上"],
+ axes:[8,9,8,8], tags:["日本語向き","自然な歌唱","国産"]},
+{cat:"vocal", name:"CeVIO AI", domain:"cevio.jp", star:3,
+ maker:"CeVIOプロジェクト（日本）", year:"2021年", env:"Win", price:"買い切りパッケージ（ソング／トーク別売）",
+ lead:"歌って喋れる国内定番。キャラクター文化と共に",
+ review:"歌唱（ソング）と話し声（トーク)の両対応が特徴の国内定番ブランド。さとうささらをはじめ、キャラクター性を大切にした展開は日本の音声合成文化そのものだ。買い切りパッケージの安心感もあり、動画作品でキャラに歌わせ語らせる「両刀」運用なら今も有力な選択肢である。",
+ pros:["歌唱とトークの両対応","キャラクター展開と買い切りの安心感"], cons:["Mac非対応。最新AI歌唱勢と比べると世代差も"],
+ axes:[7,7,7,7], tags:["国内定番","トークも対応"]},
+{cat:"vocal", name:"VOCALOID6", domain:"vocaloid.com", star:3,
+ maker:"ヤマハ", year:"2022年", env:"Win／Mac", price:"<b>27,500円</b>（買い切り）",
+ lead:"ボカロ本家・第6世代。AI歌唱へ正統進化",
+ review:"「ボカロ」という文化を生んだヤマハの第6世代は、VOCALOID:AIエンジンを搭載してAI歌唱合成へ正統進化を遂げた。自分の歌声を変換するVocalo Changerなど新機軸も搭載。表現の最先端ではSynthVと競り合う立場になったが、20年積み上げたブランドと資産、本家の安心感は唯一無二である。",
+ pros:["本家ブランドと豊富なボイスバンク資産","歌声変換など新機軸も搭載"], cons:["歌唱リアリティの最先端争いでは一歩後追い"],
+ axes:[7,7,7,7], tags:["ボカロ本家","YAMAHA"]},
+
+// ============ 08 VOICE ============
+{cat:"voice", name:"ElevenLabs", domain:"elevenlabs.io", star:5,
+ maker:"ElevenLabs", year:"2022年", env:"Web／API／iOS／Android", price:"無料〜／<b>5ドル〜</b>（月）",
+ lead:"世界最高峰の音声生成。感情表現の次元が違う",
+ review:"多言語対応・声のクローン・感情表現のすべてで世界の頂点を走る。日本語の読み上げも抑揚と間の取り方が自然で、ナレーション・オーディオブック・キャラボイスまで実戦投入できる完成度だ。効果音生成や会話エージェントへの拡張も早く、音声AIの総合プラットフォームへ進化中。月5ドルから入門できる価格設定もえらい。",
+ pros:["感情・抑揚の表現力は世界最高峰","声クローンから効果音まで守備範囲が広い"], cons:["ヘビーユースでは文字数上限との戦いに"],
+ axes:[10,8,9,9], tags:["世界最高峰","多言語","感情表現"]},
+{cat:"voice", name:"VOICEVOX", domain:"voicevox.hiroshiba.jp", star:4,
+ maker:"ヒホ（OSS）", year:"2021年", env:"Win／Mac／Linux", price:"<b>無料</b>",
+ lead:"無料で使える国産定番。実況・解説動画の「声の標準語」",
+ review:"ずんだもん・四国めたんに代表される、日本のネット動画文化を支える無料音声合成ソフト。イントネーションをモーラ単位で調整できる本格的なエディタを備え、無料とは思えない作り込みが可能だ。キャラクターごとの利用規約を守れば商用利用にも道が開かれており、解説動画の「声の標準語」としての地位は当分揺るがない。",
+ pros:["完全無料でこの品質と調整機能","キャラクター文化と動画界隈との親和性"], cons:["感情演技の幅は商用最上位機に譲る"],
+ axes:[8,10,9,8], tags:["無料","国産","実況定番"]},
+{cat:"voice", name:"CoeFont", domain:"coefont.cloud", star:3,
+ maker:"CoeFont（日本）", year:"2021年", env:"Web／API", price:"無料〜／サブスクあり",
+ lead:"「声をフォントにする」発想の国産プラットフォーム",
+ review:"声を書体のように選んで使う「声のフォント化」という発想が秀逸な国産サービス。数千種を超える声の品揃えと、自分の声を収録してAI音声化する手軽さが特徴だ。病気で声を失う人の声を残す取り組みなど社会的な活動でも知られ、応援したくなる1社。ビジネス向けの読み上げ用途で手堅い選択肢になる。",
+ pros:["膨大な声の品揃えから選べる","自分の声のAI化が手軽"], cons:["演技的な表現力は専業最上位に一歩"],
+ axes:[7,8,9,7], tags:["日本語向き","声のフォント"]},
+{cat:"voice", name:"PlayHT", domain:"play.ht", star:3,
+ maker:"PlayHT", year:"2016年", env:"Web／API", price:"無料〜／<b>約29ドル〜</b>（月）",
+ lead:"ナレーション・読み上げ特化の堅実派",
+ review:"記事の音声化やナレーション制作を出自とする老舗で、英語圏のボイスオーバー用途で堅実な評価を持つ。リアルタイム会話向けの低遅延APIにも注力しており、音声ボット開発の部品としての存在感が増している。日本語対応も進むが、現状は英語コンテンツのナレーション量産が主戦場だ。",
+ pros:["英語ナレーションの安定した品質","低遅延APIで会話ボット開発にも対応"], cons:["価格はやや強気。日本語は発展途上"],
+ axes:[7,6,8,7], tags:["ナレーション","読み上げ"]},
+
+// ============ 09 DEV ============
+{cat:"dev", name:"Cursor", domain:"cursor.com", star:5, hot:true,
+ maker:"Anysphere", year:"2023年", env:"Win／Mac／Linux（VS Codeベース）", price:"無料〜／Pro <b>20ドル</b>（月）",
+ lead:"AI IDEの定番。エディタとAIの一体感で開発体験を塗り替えた",
+ review:"VS Codeをベースに、補完・チャット・エージェントをエディタ体験として再設計した現代の標準機。コードベース全体を理解した上での複数ファイル編集、先回りしてくる賢い補完と、「AIと書く」感覚の完成度は頭ひとつ抜けている。エージェントモードの強化も急速で、AI開発の入口としてまず勧められる1台だ。",
+ pros:["補完からエージェントまでの一体感","VS Code資産をそのまま引き継げる"], cons:["ヘビーユースでは上位プランへの誘惑が強い"],
+ axes:[10,8,9,9], tags:["AI IDE定番","エディタ一体型"]},
+{cat:"dev", name:"Claude Code", domain:"claude.com", star:5,
+ maker:"Anthropic", year:"2025年", env:"CLI／VS Code／JetBrains／Web", price:"Pro／Maxプラン内 or API従量",
+ lead:"ターミナルに棲むAIプログラマー。任せて任せられる自律性",
+ review:"ターミナルで動くエージェント型の代表格。コードベース全体を自力で探索し、計画を立て、実装してテストまで回す自律性の高さが持ち味だ。Gitやシェルを直接操る職人肌の設計で、「隣に座るプログラマー」に最も近い体験を提供する。スキルやフック等の拡張機構も厚く、開発フローの自動化基盤としても化ける。",
+ pros:["探索→計画→実装→検証の自律性","シェル直結で既存開発フローに馴染む"], cons:["CLI文化に馴染みがないと最初は戸惑う"],
+ axes:[10,8,7,10], tags:["AIプログラマー","エージェント型","ターミナル"]},
+{cat:"dev", name:"GitHub Copilot", domain:"github.com", star:4,
+ maker:"GitHub（Microsoft）", year:"2021年", env:"VS Code／JetBrains／Visual Studio等", price:"無料枠〜／<b>10ドル</b>（月）",
+ lead:"AIコーディングの開祖にして安定の老舗",
+ review:"AIペアプログラミングという概念を世に広めた開祖であり、エディタに溶け込む補完の安定感は今も健在。エージェント機能やマルチモデル対応で最新トレンドも着実に取り込んでいる。GitHubとの統合の深さ、月10ドルという価格、組織導入のしやすさ——「全員に配る標準装備」としての完成度はさすがの一言。",
+ pros:["月10ドルで主要機能が揃うコスパ","GitHub統合と組織導入のしやすさ"], cons:["尖った自律性は専業エージェント勢に譲る"],
+ axes:[8,9,9,8], tags:["補完特化","GitHub純正"]},
+{cat:"dev", name:"Windsurf", domain:"windsurf.com", star:4,
+ maker:"Windsurf", year:"2024年", env:"Win／Mac／Linux", price:"無料〜／<b>15ドル</b>（月）",
+ lead:"自律エージェントを前面に押し出すAIエディタ",
+ review:"エージェント機能「Cascade」を中核に据え、コードベースの把握から複数ファイル編集までの流れをスムーズに見せる設計が持ち味。Cursorよりも「任せる」方向に振った操作感で、エージェント主導の開発スタイルを試したい層に刺さる。業界再編の渦中でも開発は継続しており、Cursorの対抗馬として目が離せない。",
+ pros:["エージェント主導のスムーズな操作感","無料枠でも体験の質が高い"], cons:["運営体制の変遷はウォッチしておきたい"],
+ axes:[8,8,9,8], tags:["自律開発","AIエディタ"]},
+{cat:"dev", name:"Aider", domain:"aider.chat", star:4,
+ maker:"OSS（Paul Gauthier）", year:"2023年", env:"CLI（Win／Mac／Linux）", price:"<b>無料</b>（OSS）＋APIコスト実費",
+ lead:"ターミナル派のAIペアプロ。Git連携の設計が秀逸",
+ review:"コミット単位でAIの変更を刻んでいくGitファーストの設計思想が光るOSSのターミナル型ペアプログラマー。変更が常にdiffとコミットで追えるため、AIに書かせつつ統制を失わない安心感がある。好きなモデルをAPIキーで差し替えられる自由度も魅力で、OSS派・自前運用派の定番装備となった。",
+ pros:["全変更がGitコミットで追跡できる","モデルを自由に選べるBYOK設計"], cons:["API実費は使い方次第で青天井"],
+ axes:[8,9,6,9], tags:["ターミナル型","Git連携","OSS"]},
+{cat:"dev", name:"Cline", domain:"cline.bot", star:4,
+ maker:"OSS（Cline）", year:"2024年", env:"VS Code拡張", price:"<b>無料</b>（OSS）＋APIコスト実費",
+ lead:"VS Code内で動くOSSエージェントの代表格",
+ review:"VS Code拡張として動くオープンソースのコーディングエージェント。ファイル編集からコマンド実行、ブラウザ操作まで、人間の承認を挟みながら自律的に作業を進める設計で爆発的に普及した。APIキー持ち込みでモデルを選べる透明性とコスト管理のしやすさが支持の核。OSSエージェントの「基準機」である。",
+ pros:["承認フロー付きの安心な自律実行","OSSの透明性とモデル選択の自由"], cons:["重いタスクではAPIコストが嵩みがち"],
+ axes:[8,9,7,9], tags:["VS Code系","オープンソース"]},
+{cat:"dev", name:"Roo Code", domain:"roocode.com", star:3,
+ maker:"OSS（Roo Code）", year:"2024年", env:"VS Code拡張", price:"<b>無料</b>（OSS）＋APIコスト実費",
+ lead:"Cline派生の改造機。モード切替とカスタマイズが武器",
+ review:"Clineからフォークして独自進化を遂げた高機能エージェント。アーキテクト・コーダー・デバッガーなど役割別の「モード」を切り替えて使う設計が特徴で、カスタムモードの自作によりチームの開発規約をエージェントに焼き込める。素のClineでは物足りなくなった改造派が次に手を伸ばす1台だ。",
+ pros:["役割別モードの切り替えが強力","カスタマイズの自由度はトップ級"], cons:["設定項目が多く初期学習コストは高め"],
+ axes:[8,9,6,10], tags:["高機能エージェント","カスタマイズ"]},
+
+// ============ 10 AUTO ============
+{cat:"auto", name:"n8n", domain:"n8n.io", star:5, hot:true,
+ maker:"n8n（独）", year:"2019年", env:"セルフホスト／クラウド", price:"セルフホスト<b>無料</b>／クラウド<b>約24ユーロ〜</b>（月）",
+ lead:"AIワークフロー構築の本命。自前運用なら実質無制限",
+ review:"ノードをつないで業務フローを組むビジュアル自動化基盤の、現在の本命。AIエージェントノードの充実ぶりが頭抜けており、LLM・ベクトルDB・各種サービスを組み合わせた「AIが判断する自動化」を最短距離で構築できる。セルフホストすれば実行回数無制限で回せるため、ガチ勢ほどコスパが伸びる構造も痛快だ。",
+ pros:["AIエージェント連携ノードが充実","セルフホストで実行無制限・データ主権も確保"], cons:["自前運用はサーバー管理の素養が前提"],
+ axes:[9,10,6,10], tags:["AIワークフロー","セルフホスト可"]},
+{cat:"auto", name:"Make", domain:"make.com", star:4,
+ maker:"Make（チェコ）", year:"2012年（Integromat）", env:"クラウド（Web）", price:"無料〜／<b>9ドル〜</b>（月）",
+ lead:"ビジュアル設計の見やすさ随一。複雑分岐も画面で組める",
+ review:"丸いモジュールを線でつなぐ独特のUIは、複雑な分岐・反復を視覚的に把握しやすく、ノーコード派の支持が厚い。対応サービスも豊富で、AI系モジュールの拡充も順調だ。Zapierより安く、n8nより敷居が低い中間ポジションが絶妙で、「コードは書かないが複雑な自動化はしたい」層の最適解になりうる。",
+ pros:["フローの視覚的な見通しの良さ","価格と機能のバランスが絶妙"], cons:["オペレーション数課金は大規模化で要計算"],
+ axes:[8,8,8,8], tags:["自動化","ビジュアル設計"]},
+{cat:"auto", name:"Zapier", domain:"zapier.com", star:4,
+ maker:"Zapier（米）", year:"2011年", env:"クラウド（Web）", price:"無料〜／<b>19.99ドル〜</b>（月）",
+ lead:"自動化の超定番。対応サービス8,000超の物量は正義",
+ review:"「とりあえずZapierにはある」と言われる対応サービス数（8,000超）は依然として圧倒的で、マイナーなSaaS同士の連携ではこれ一択になる場面も多い。AIエージェント機能やチャットボット構築など、AI時代への対応も矢継ぎ早だ。料金は強気だが、ビジネス利用での信頼性と導入の速さを買う1台。",
+ pros:["対応サービス数は業界随一","ノーコードで最速の立ち上がり"], cons:["本格運用時の料金は競合より割高"],
+ axes:[8,6,9,8], tags:["定番","連携数最多級"]},
+{cat:"auto", name:"Activepieces", domain:"activepieces.com", star:3,
+ maker:"Activepieces", year:"2022年", env:"セルフホスト／クラウド", price:"セルフホスト<b>無料</b>（OSS）／クラウドあり",
+ lead:"オープンソース自動化の新鋭。自前派の堅実な選択肢",
+ review:"MITライセンスのオープンソース自動化基盤で、n8nよりシンプルな操作感を志向する新鋭。コミュニティ製の「ピース」で対応サービスを拡張していくエコシステム設計が今風だ。AIエージェント機能の搭載も早く、「自前で持てる自動化」の選択肢として、小規模チームの導入事例が着実に増えている。",
+ pros:["MITライセンスの完全OSS","シンプルで取っつきやすいUI"], cons:["連携数・情報量は先行勢にまだ及ばず"],
+ axes:[7,9,7,9], tags:["オープンソース","自前運用"]},
+
+// ============ 11 HUB ============
+{cat:"hub", name:"Google AI Studio", domain:"aistudio.google.com", star:5, hot:true,
+ maker:"Google", year:"2023年", env:"Web（API発行）", price:"<b>無料</b>（API従量課金あり）",
+ lead:"最前線モデルを無料で試せる実験場。API入門の最適解",
+ review:"Geminiの最新モデル群を無料でいじり倒せる開発プレイグラウンド。システムプロンプトやパラメータの実験、マルチモーダル入力の検証がブラウザだけで完結し、そのままAPIキーを発行して本番開発へ移行できる。無料枠の太さは業界随一で、「AIでアプリを作る」最初の一歩としてこれ以上の環境はない。",
+ pros:["最新モデルを無料で試し放題","実験→API発行→開発の導線が最短"], cons:["無料枠の利用はデータ学習への提供前提（規約確認を）"],
+ axes:[9,10,9,9], tags:["Gemini開発環境","無料枠"]},
+{cat:"hub", name:"OpenRouter", domain:"openrouter.ai", star:5, hot:true,
+ maker:"OpenRouter", year:"2023年", env:"API（Web管理画面）", price:"従量課金（クレジット制）",
+ lead:"全モデルへの統合窓口。APIキー1本で世界が回る",
+ review:"OpenAI・Anthropic・Google・オープンモデルまで、数百のモデルを単一のAPIで呼び出せる統合ゲートウェイ。モデルの乗り換えがパラメータ1行で済むため、開発でも自動化でも「とりあえずOpenRouter経由」が合理解になった。料金比較・障害時フォールバック・無料モデル枠と、痒い所に手が届く設計が憎い。",
+ pros:["数百モデルをAPIキー1本で横断","モデル乗り換え・比較が一瞬"], cons:["わずかな手数料上乗せは物量で相殺する設計"],
+ axes:[9,9,8,10], tags:["全AI統合窓口","API一本化"]},
+{cat:"hub", name:"Hugging Face", domain:"huggingface.co", star:5, hot:true,
+ maker:"Hugging Face", year:"2016年", env:"Web／ライブラリ／API", price:"無料〜／Pro <b>9ドル</b>（月）",
+ lead:"AI界のGitHub。モデルもデータもデモも、全部ここにある",
+ review:"100万を超えるモデル、データセット、デモアプリ（Spaces）が集まるオープンAIエコシステムの中心地。新モデルの公開はまずここ、という業界の共通了解はもはやインフラの風格だ。transformersライブラリをはじめ開発の足回りも提供し、研究から趣味まであらゆる階層を支える。AIに関わるなら口座開設必須の「銀行」である。",
+ pros:["オープンモデルの物量と鮮度は世界一","Spacesで最新技術を即体験できる"], cons:["物量ゆえ目当てに辿り着く検索力が要る"],
+ axes:[9,10,7,10], tags:["AI界のGitHub","モデルハブ"]},
+{cat:"hub", name:"Replicate", domain:"replicate.com", star:4,
+ maker:"Replicate", year:"2019年", env:"API／Web", price:"従量課金（秒単位）",
+ lead:"公開モデルをAPI一発で実行。GPUいらずの実行基盤",
+ review:"画像・動画・音声系の公開モデルを、環境構築なしにAPI一発で実行できるクラウド実行基盤。新着モデルの取り込みが早く、「話題のあのモデルを自分のアプリに組み込む」までの距離が最短クラスだ。秒単位の従量課金は小規模検証に優しく、Webプレイグラウンドだけでも十分に楽しめる。",
+ pros:["環境構築ゼロで最新モデルを実行","秒単位課金で検証コストが読める"], cons:["大量運用では専用ホスティングより割高に"],
+ axes:[8,8,9,9], tags:["AI実行サービス","API"]},
+{cat:"hub", name:"fal.ai", domain:"fal.ai", star:4,
+ maker:"fal", year:"2021年", env:"API／Web", price:"従量課金",
+ lead:"生成メディア特化の高速API。アプリ組み込みの新定番",
+ review:"画像・動画生成モデルの高速サービングに特化した推論基盤。FLUXをはじめとする人気モデルの提供が早く、応答速度の最適化が徹底しているため、リアルタイム性が要る生成アプリの裏側として採用が急増している。生成メディア系のAPIをまとめて調達する「問屋」として、Replicateと並ぶ定番になった。",
+ pros:["生成系モデルの応答速度が速い","人気モデルの取り込みが俊敏"], cons:["守備範囲は生成メディア系に特化"],
+ axes:[8,8,8,9], tags:["高速API","画像・動画"]},
+{cat:"hub", name:"Together AI", domain:"together.ai", star:3,
+ maker:"Together AI", year:"2022年", env:"API", price:"従量課金",
+ lead:"オープンモデル運用の本格派。学習まで面倒を見る推論基盤",
+ review:"LlamaやDeepSeekなどオープンモデルのホスティングに強い推論プラットフォーム。推論だけでなくファインチューニングやGPUクラスタの提供まで守備範囲に収め、「オープンモデルで本番システムを組む」企業の選択肢として存在感を増す。研究機関由来の最適化技術に裏打ちされた、玄人好みの1台だ。",
+ pros:["オープンモデルの品揃えと推論最適化","学習・GPU調達まで一気通貫"], cons:["個人のライトユースにはややオーバースペック"],
+ axes:[8,8,7,9], tags:["オープンモデル","推論基盤"]},
+{cat:"hub", name:"Groq", domain:"groq.com", star:4,
+ maker:"Groq", year:"2016年", env:"API／Web", price:"無料枠〜／従量課金",
+ lead:"専用チップLPUの超高速推論。応答速度の次元が違う",
+ review:"自社開発の推論専用チップ「LPU」により、毎秒数百トークン級の応答速度を叩き出す高速推論の代名詞。チャットの応答が「打てば響く」次元になり、音声対話やリアルタイム処理など速度が体験を決めるアプリで真価を発揮する。無料枠で体感できる衝撃は一見の価値あり。速さは正義である。",
+ pros:["体感できるレベルの圧倒的応答速度","無料枠で気軽に試せる"], cons:["提供モデルはオープン系中心のラインナップ"],
+ axes:[8,9,9,8], tags:["超高速推論","専用チップ"]},
+
+// ============ 12 LOCAL ============
+{cat:"local", name:"ComfyUI", domain:"comfy.org", star:5, hot:true,
+ maker:"OSS（Comfy Org）", year:"2023年", env:"ローカル（Win／Mac／Linux・要GPU）", price:"<b>無料</b>（OSS）",
+ lead:"ノードベースの最強環境。画像も動画も音も、この盤面で",
+ review:"ノードを配線してパイプラインを組む、モジュラーシンセのような画像生成環境。FLUXから動画・音声モデルまで最新モデルへの対応が驚異的に早く、カスタムノードによる拡張は事実上無限だ。学習コストの高さと引き換えに、商用サービスでは不可能な自由度と無制限の生成枚数が手に入る。ローカル生成の「最終到達点」である。",
+ pros:["最新モデル対応の速さと無限の拡張性","ワークフローの保存・共有で再現性も確保"], cons:["ノード配線の学習コストは相応に高い"],
+ axes:[10,10,4,10], tags:["画像生成最強環境","ノードベース"]},
+{cat:"local", name:"Forge WebUI", domain:"github.com", link:"https://github.com/lllyasviel/stable-diffusion-webui-forge", star:4,
+ maker:"OSS（lllyasviel）", year:"2024年", env:"ローカル（要GPU）", price:"<b>無料</b>（OSS）",
+ lead:"軽量・高速のWebUI系現役本命。低VRAM勢の救世主",
+ review:"定番だったAUTOMATIC1111系の操作感を受け継ぎつつ、メモリ管理を根本から書き直して低VRAM環境でも快適に動く改良版。ControlNetの作者でもあるlllyasviel氏の手によるもので、最適化の手腕は折り紙付きだ。フォーム型UIの分かりやすさはノード式が苦手な人の受け皿として貴重で、WebUI系の現役本命と言える。",
+ pros:["低VRAMでも動く徹底した最適化","従来WebUIの操作感をそのまま継承"], cons:["拡張の自由度はComfyUIに譲る"],
+ axes:[8,10,6,8], tags:["軽量","SD系WebUI"]},
+{cat:"local", name:"Fooocus", domain:"github.com", link:"https://github.com/lllyasviel/Fooocus", star:3,
+ maker:"OSS（lllyasviel）", year:"2023年", env:"ローカル（要GPU）", price:"<b>無料</b>（OSS）",
+ lead:"設定地獄を排した「プロンプトを打つだけ」の入門機",
+ review:"「Midjourneyのような手軽さをローカルで」を掲げ、無数の設定項目を内部の自動最適化に隠蔽した思想派のUI。インストールしてプロンプトを打てば良い画が出る、この一点に全てを賭けた設計は入門機として完成されている。開発は安定期に入ったが、ローカル生成の最初の一歩としての価値は今も色褪せない。",
+ pros:["導入即生成できる潔い設計","内部最適化済みで初心者でも画が決まる"], cons:["最新モデルへの追従は開発峠を越えて緩やか"],
+ axes:[7,10,8,5], tags:["初心者向き","シンプル"]},
+{cat:"local", name:"Open WebUI", domain:"openwebui.com", star:4,
+ maker:"OSS（Open WebUI）", year:"2023年", env:"ローカル／セルフホスト（Docker）", price:"<b>無料</b>（OSS）",
+ lead:"自宅に建てるChatGPT。ローカルLLMの「顔」になる",
+ review:"OllamaやOpenAI互換APIにつなぐだけで、ChatGPT級のチャットUIが自宅サーバーに立ち上がる。RAG（文書読み込み）、Web検索、画像生成連携、マルチユーザー管理まで装備は商用級だ。ローカルLLMという「裸の機材」に、家族やチームで使える「顔」を与えるフロントエンドとして、セルフホスト界の定番となった。",
+ pros:["商用級のチャットUIを自前で持てる","RAG・検索など機能拡張が活発"], cons:["Docker等の基本的なサーバー知識は必要"],
+ axes:[8,10,6,9], tags:["ローカルChatGPT風","セルフホスト"]},
+{cat:"local", name:"Ollama", domain:"ollama.com", star:5,
+ maker:"OSS（Ollama）", year:"2023年", env:"Win／Mac／Linux", price:"<b>無料</b>（OSS）",
+ lead:"コマンド一発でLLMが動く。ローカルAIの「電源スイッチ」",
+ review:"「ollama run」と打つだけで量子化済みモデルのダウンロードから起動まで完結する、ローカルLLM実行の事実上の標準。GPU/CPUの自動振り分け、OpenAI互換APIの提供と、面倒な部分をすべて隠蔽する設計思想が見事だ。Open WebUIや各種エージェントの土台として、ローカルAIスタックの最下層を支える電源スイッチ的存在である。",
+ pros:["導入の簡単さはローカル界随一","OpenAI互換APIで他ツールと即連携"], cons:["快適動作には相応のメモリ／GPUが必要"],
+ axes:[9,10,9,9], tags:["ローカルLLM","コマンド一発"]},
+];
+
+const TOP10 = [
+  {name:"ChatGPT",         cat:"chat",  why:"総合力の王。迷ったらまずこれ"},
+  {name:"Claude",          cat:"chat",  why:"長文・構成・コードの実力派"},
+  {name:"Google AI Studio",cat:"hub",   why:"無料で最前線モデルを試せる実験場"},
+  {name:"OpenRouter",      cat:"hub",   why:"全モデルを1つの窓口で"},
+  {name:"ComfyUI",         cat:"local", why:"ローカル生成の最強環境"},
+  {name:"Cursor",          cat:"dev",   why:"AI開発の標準IDE"},
+  {name:"n8n",             cat:"auto",  why:"AIを業務フローに組み込む本命"},
+  {name:"Veo",             cat:"video", why:"動画生成の現在最高峰"},
+  {name:"Kling",           cat:"video", why:"キャラ演技ならこれ"},
+  {name:"Hugging Face",    cat:"hub",   why:"AI界の中心地。全部ここにある"},
+];
+
+const catById = Object.fromEntries(CATS.map(c=>[c.id,c]));
+
+// cover contents (目次)
+document.getElementById("coverContents").innerHTML =
+  `<a href="#top10"><b>BB</b>BEST BUY 10</a>` +
+  CATS.map(c=>`<a href="#sec-${c.id}"><b>${c.no}</b>${c.ja}</a>`).join("");
+
+// top10
+document.getElementById("top10grid").innerHTML = TOP10.map((t,i)=>{
+  const c = catById[t.cat];
+  return `<a href="#sec-${t.cat}">
+    <div class="rank en">${String(i+1).padStart(2,"0")}</div>
+    <div class="name en">${t.name}</div>
+    <div class="why">${c.ja} — ${t.why}</div>
+    <span class="arrow">→</span>
+  </a>`;
+}).join("");
+
+// chips
+const chipsEl = document.getElementById("chips");
+chipsEl.innerHTML = `<button class="chip active" data-cat="all">すべて</button>` +
+  CATS.map(c=>`<button class="chip" data-cat="${c.id}">${c.ja}</button>`).join("");
+
+// sections + gear cards
+document.getElementById("main").innerHTML = CATS.map(c=>{
+  const tools = TOOLS.filter(t=>t.cat===c.id);
+  const cards = tools.map((t,i)=>{
+    const url = t.link || ("https://" + t.domain);
+    const searchText = (t.name+" "+t.maker+" "+t.lead+" "+t.review+" "+t.tags.join(" ")+" "+c.ja+" "+c.en).toLowerCase();
+    const meters = t.axes.map((v,ai)=>`
+      <div class="meter">
+        <span class="lbl">${AXES[ai]}</span>
+        <span class="bar"><i style="width:${v*10}%"></i></span>
+        <span class="val en">${v}</span>
+      </div>`).join("");
+    return `
+    <article class="gear" style="--c:${c.color}" data-cat="${c.id}" data-search="${searchText}">
+      <div class="g-top">
+        <span class="g-no en">${c.no}-${String(i+1).padStart(2,"0")}</span>
+        <span class="g-cattag">${c.ja}</span>
+        ${t.hot?'<span class="g-hot">BEST BUY</span>':''}
+      </div>
+      <div class="g-head">
+        <div class="g-photo"><span>${t.name[0].toUpperCase()}</span><img src="https://www.google.com/s2/favicons?domain=${t.domain}&sz=128" alt="${t.name}のアイコン" loading="lazy" onerror="this.remove()"></div>
+        <div>
+          <div class="g-maker">${t.maker}</div>
+          <h3 class="g-name en"><a href="${url}" target="_blank" rel="noopener">${t.name}</a> <span class="ext">↗</span></h3>
+          <div class="g-price">価格：${t.price}</div>
+        </div>
+      </div>
+      <div class="g-stars" aria-label="総合評価 ${t.star}/5">
+        <i>総合評価</i>
+        <span class="fill">${"★".repeat(t.star)}</span><span class="dim">${"★".repeat(5-t.star)}</span>
+      </div>
+      <div class="g-lead">${t.lead}</div>
+      <p class="g-review">${t.review}</p>
+      <div class="g-cols">
+        <div class="spec">
+          <h4><span>■</span> SPECIFICATIONS</h4>
+          <table>
+            <tr><th>開発元</th><td>${t.maker}</td></tr>
+            <tr><th>初出</th><td>${t.year}</td></tr>
+            <tr><th>動作環境</th><td>${t.env}</td></tr>
+            <tr><th>価格</th><td>${t.price}</td></tr>
+          </table>
+        </div>
+        <div class="meters">
+          <h4><span>■</span> EDITOR'S METER</h4>
+          ${meters}
+        </div>
+      </div>
+      <div class="g-pc">
+        ${t.pros.map(p=>`<span class="pro">${p}</span>`).join("")}
+        ${t.cons.map(p=>`<span class="con">${p}</span>`).join("")}
+      </div>
+      <div class="g-foot">
+        ${t.tags.map(x=>`<span>${x}</span>`).join("")}
+        <a href="${url}" target="_blank" rel="noopener">OFFICIAL SITE →</a>
+      </div>
+    </article>`}).join("");
+  return `<section class="section" id="sec-${c.id}" data-cat="${c.id}">
+    <div class="sec-band">
+      <span class="part en">PART ${c.no}</span>
+      <span class="sec-en">${c.en}</span>
+      <span class="sec-ja">${c.ja}</span>
+      <span class="sec-count en">${tools.length} MODELS</span>
+    </div>
+    <p class="sec-lede">${c.lede}</p>
+    <div class="grid">${cards}</div>
+  </section>`;
+}).join("");
+
+// filter logic
+let activeCat = "all";
+const searchInput = document.getElementById("searchInput");
+const allCards = [...document.querySelectorAll(".gear")];
+const allSections = [...document.querySelectorAll(".section")];
+
+function applyFilter(){
+  const q = searchInput.value.trim().toLowerCase();
+  let visible = 0;
+  allCards.forEach(card=>{
+    const okCat = activeCat==="all" || card.dataset.cat===activeCat;
+    const okQ = !q || card.dataset.search.includes(q);
+    const show = okCat && okQ;
+    card.classList.toggle("hidden", !show);
+    if(show) visible++;
+  });
+  allSections.forEach(sec=>{
+    const any = [...sec.querySelectorAll(".gear")].some(c=>!c.classList.contains("hidden"));
+    sec.classList.toggle("hidden", !any);
+  });
+  document.getElementById("visibleCount").textContent = visible;
+  document.getElementById("noResult").classList.toggle("hidden", visible>0);
+}
+
+chipsEl.addEventListener("click", e=>{
+  const btn = e.target.closest(".chip");
+  if(!btn) return;
+  chipsEl.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+  btn.classList.add("active");
+  activeCat = btn.dataset.cat;
+  applyFilter();
+  if(activeCat!=="all"){
+    const sec = document.getElementById("sec-"+activeCat);
+    if(sec) sec.scrollIntoView({behavior:"smooth"});
+  }
+});
+searchInput.addEventListener("input", applyFilter);
+</script>
+</body>
+</html>
