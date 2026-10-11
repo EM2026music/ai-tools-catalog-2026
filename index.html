@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI TOOLS CATALOG 2026 — 徹底検証！AIツール総力特集</title>
-<meta name="description" content="チャット・画像・動画・音楽・開発・自動化・研究まで、2026年の主要AIツール74本を機材レビュー誌スタイルで徹底検証。スペック表・評価メーター付き完全保存版。">
+<meta name="description" content="チャット・画像・動画・音楽・開発・自動化・研究まで、2026年の主要AIツール79本を機材レビュー誌スタイルで徹底検証。スペック表・評価メーター付き完全保存版。2026年8〜10月の最新AIニュース15本も収録。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Shippori+Mincho+B1:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -170,6 +170,26 @@ h1.cover-title .stroke{color:transparent;-webkit-text-stroke:2px var(--ink)}
 .top10 .why{font-size:12px;color:var(--ink2);font-weight:500}
 .top10 .arrow{position:absolute;top:16px;right:16px;font-size:16px;color:var(--red)}
 
+/* ============ AI NEWS ============ */
+.news{padding:56px 5vw 8px}
+.news-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));
+  border-top:1px solid var(--rule2);border-left:1px solid var(--rule2);
+}
+.news-item{
+  background:#fff;border-right:1px solid var(--rule2);border-bottom:1px solid var(--rule2);
+  padding:16px 20px 14px;display:flex;flex-direction:column;gap:6px;
+}
+.news-meta{display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:900;letter-spacing:.12em}
+.news-date{font-family:"Barlow Condensed";font-weight:600;font-size:15px;letter-spacing:.06em;color:var(--ink3)}
+.news-tag{color:#fff;background:var(--t,var(--ink));padding:1px 9px}
+.news-new{color:var(--red)}
+.news-title{font-family:"Shippori Mincho B1";font-weight:800;font-size:16px;line-height:1.6}
+.news-body{font-size:12.5px;color:var(--ink2);line-height:1.85}
+.news-src{margin-top:auto;padding-top:4px;font-family:"Barlow Condensed";font-weight:600;font-size:13px;letter-spacing:.06em}
+.news-src a{color:var(--red);text-decoration:none}
+.news-src a:hover{text-decoration:underline}
+
 /* ============ SECTIONS ============ */
 main{padding:0 5vw 80px}
 .section{padding-top:64px}
@@ -221,6 +241,11 @@ main{padding:0 5vw 80px}
   margin-left:auto;background:var(--red);color:#fff;
   padding:1px 10px;font-size:10px;letter-spacing:.14em;
 }
+.g-newentry{
+  margin-left:auto;border:1px solid var(--red);color:var(--red);
+  padding:0 9px;font-size:10px;letter-spacing:.14em;
+}
+.g-newentry + .g-hot{margin-left:0}
 .g-head{
   display:flex;gap:16px;align-items:center;padding:16px 18px 12px;
 }
@@ -348,7 +373,7 @@ footer .f-meta{margin-top:30px;font-size:10.5px;letter-spacing:.2em;color:var(--
 <header class="cover">
   <div class="cover-top en">
     <span>AI TOOLS &amp; WORKFLOW MAGAZINE</span>
-    <span class="issue">2026 JULY ISSUE — GEAR SPECIAL</span>
+    <span class="issue">2026 OCTOBER ISSUE — GEAR SPECIAL</span>
     <span>定価：無料（知識は最強の通貨）</span>
   </div>
   <div class="cover-main">
@@ -364,11 +389,11 @@ footer .f-meta{margin-top:30px;font-size:10.5px;letter-spacing:.2em;color:var(--
       <div class="cover-lead">
         スペック表を読み、評価メーターを睨み、財布と相談する——<br>
         機材選びの流儀でAIツールを選ぶ時代が来た。<br>
-        <em>12ジャンル74モデルを編集部が実環境でチェック</em>。完全保存版でお届けする。
+        <em>12ジャンル<span class="js-total">74</span>モデルを編集部が実環境でチェック</em>。完全保存版でお届けする。
       </div>
       <div class="cover-stats">
         <div><div class="num en">12</div><div class="lbl">GENRES</div></div>
-        <div><div class="num en">74</div><div class="lbl">MODELS</div></div>
+        <div><div class="num en js-total">74</div><div class="lbl">MODELS</div></div>
         <div><div class="num en">10</div><div class="lbl">BEST BUY</div></div>
       </div>
     </div>
@@ -384,7 +409,7 @@ footer .f-meta{margin-top:30px;font-size:10.5px;letter-spacing:.2em;color:var(--
     <input id="searchInput" type="text" placeholder="ツール名・キーワードで検索…" aria-label="検索">
   </div>
   <div class="chips" id="chips"></div>
-  <div class="count-note"><span id="visibleCount">74</span> / 74</div>
+  <div class="count-note"><span id="visibleCount">74</span> / <span class="js-total">74</span></div>
 </nav>
 
 <!-- ============ HOW TO READ ============ -->
@@ -399,7 +424,17 @@ footer .f-meta{margin-top:30px;font-size:10.5px;letter-spacing:.2em;color:var(--
     <div><b><span class="mark">◎／△</span> CHECK POINT</b>◎は推せるポイント、△は導入前に知っておくべき注意点。スペック表とあわせて「自分の用途に合うか」を見極めてほしい。</div>
     <div><b><span class="mark">■</span> BEST BUY バッジ</b>価格・性能・将来性を総合して「いま買い（使い）」と編集部が判断したモデルに付与。迷ったらまずこれ。</div>
   </div>
-  <div class="howto-note">※価格はすべて2026年7月時点の編集部調べ（目安）。為替レート・プラン改定により変動します。商用利用の可否は各サービスの最新規約を必ず確認してください。</div>
+  <div class="howto-note">※価格はすべて2026年10月時点の編集部調べ（目安）。為替レート・プラン改定により変動します。商用利用の可否は各サービスの最新規約を必ず確認してください。</div>
+</section>
+
+<!-- ============ AI NEWS ============ -->
+<section class="news" id="news">
+  <div class="feature-band">
+    <span class="big en">AI NEWS</span>
+    <span class="ttl">この3か月、何が起きたか。</span>
+  </div>
+  <p class="feature-sub" id="newsSub"></p>
+  <div class="news-list" id="newsList"></div>
 </section>
 
 <!-- ============ BEST BUY 10 ============ -->
@@ -408,7 +443,7 @@ footer .f-meta{margin-top:30px;font-size:10.5px;letter-spacing:.2em;color:var(--
     <span class="big en">BEST BUY 10</span>
     <span class="ttl">2026年、これだけは押さえろ。</span>
   </div>
-  <p class="feature-sub">本特集掲載74モデルの中から、編集部が「導入優先度・最強」と判断した10本を厳選。機材で言えば「最初に買うべき1台」だ。クリックで本誌の該当ページへ飛ぶ。</p>
+  <p class="feature-sub">本特集掲載<span class="js-total">74</span>モデルの中から、編集部が「導入優先度・最強」と判断した10本を厳選。機材で言えば「最初に買うべき1台」だ。クリックで本誌の該当ページへ飛ぶ。</p>
   <div class="top10" id="top10grid"></div>
 </section>
 
@@ -419,7 +454,7 @@ footer .f-meta{margin-top:30px;font-size:10.5px;letter-spacing:.2em;color:var(--
 <footer>
   <div class="f-title en">STAY TOOLED.</div>
   <p>機材と同じで、AIツールも「持っている」だけでは音は出ない。スペック表はあくまで入口——本当に大事なのは、何を作りたいかだ。この特集が、あなたの制作環境のアップデートの一助になれば幸いである。手を動かせ。</p>
-  <div class="f-meta en">AI TOOLS CATALOG 2026 / GEAR SPECIAL ISSUE / EDITED WITH CLAUDE CODE / ALL TRADEMARKS BELONG TO THEIR OWNERS / PRICES AS OF JULY 2026</div>
+  <div class="f-meta en">AI TOOLS CATALOG 2026 / GEAR SPECIAL ISSUE / EDITED WITH CLAUDE CODE / ALL TRADEMARKS BELONG TO THEIR OWNERS / PRICES AS OF OCTOBER 2026</div>
 </footer>
 
 <button class="totop en" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="トップへ">TOP</button>
@@ -457,27 +492,27 @@ const AXES = ["品質","コスパ","手軽さ","拡張性"];
 const TOOLS = [
 // ============ 01 CHAT ============
 {cat:"chat", name:"ChatGPT", domain:"chatgpt.com", star:5, hot:true,
- maker:"OpenAI", year:"2022年", env:"Web／iOS／Android／Win／Mac", price:"無料〜／Go <b>8ドル</b>・Plus <b>20ドル</b>・Pro <b>200ドル</b>（月）",
+ maker:"OpenAI", year:"2022年", env:"Web／iOS／Android／Win／Mac", price:"無料〜／Go <b>8ドル</b>・Plus <b>20ドル</b>・Pro <b>200ドル／500ドル</b>（月）",
  lead:"総合力の王者。1台で何でもこなす「フラッグシップ・コンソール」",
- review:"文章・企画・調査・画像生成・コード——あらゆる入力に破綻なく応える総合力は、依然として頭ひとつ抜けている。GPT-5.6世代への刷新で応答の精度と速度がさらに向上し、Pro（200ドル）ではSora動画生成が無制限に使える太っ腹ぶりも健在。低価格帯「Go」（8ドル）の新設で入門のハードルも下がった。迷ったらまずこれ、という結論は今年も変わらない。",
+ review:"文章・企画・調査・画像生成・コード——あらゆる入力に破綻なく応える総合力は、依然として頭ひとつ抜けている。2026年9月に次世代「GPT-6」系（Astra、DevDayで発表のGPT-6.1 Sol）が登場し、常駐型エージェント「dots」も上位プラン向けに始動した。同時に最上位「Pro 500」（500ドル）が新設され、Pro 200は利用上限が約半分に縮小されるので、ヘビー層はプラン選びに注意。迷ったらまずこれ、という結論は今年も変わらない。",
  pros:["何を投げても水準以上の回答が返る総合力","画像生成・音声・検索まで1台で完結"], cons:["人気ゆえ混雑時間帯はレスポンスが落ちることも"],
  axes:[10,9,10,9], tags:["万能型","総合力No.1","画像生成も対応"]},
 {cat:"chat", name:"Claude", domain:"claude.ai", star:5, hot:true,
  maker:"Anthropic", year:"2023年", env:"Web／iOS／Android／Win／Mac", price:"無料〜／Pro <b>20ドル</b>・Max <b>100ドル〜</b>（月）",
  lead:"長文と構成力の実力派。「書きもの」が主戦場なら第一候補",
- review:"長大な資料を読ませても文脈が崩れない処理能力と、文章の構成力・文体の品の良さで根強い支持を集める。Opus 5・Sonnet 5・Fable 5とHaiku 4.5からなる「Claude 5」ファミリーへの刷新で、脚本・設定資料・仕様書づくりの相棒としての評価はさらに磐石に。Artifacts機能でコードやドキュメントをその場で組み上げる開発系の押し出しも強く、書く・考える・作るが高い次元で揃った1台だ。",
+ review:"長大な資料を読ませても文脈が崩れない処理能力と、文章の構成力・文体の品の良さで根強い支持を集める。2026年9〜10月にはFable 5.1、Opus 5.5、Sonnet 5.5、Haiku 5.5と「5.5世代」へ一斉に刷新され（Opus 5.5はAPI価格も約4割安に）、脚本・設定資料・仕様書づくりの相棒としての評価はさらに磐石に。Artifacts機能でコードやドキュメントをその場で組み上げる開発系の押し出しも強く、書く・考える・作るが高い次元で揃った1台だ。",
  pros:["長文読解・長文出力の安定感は随一","自然で品のある日本語の文章力"], cons:["画像生成は非搭載。生成系は他機と併用前提"],
  axes:[10,9,9,9], tags:["長文最強","脚本・設定資料","構成力"]},
 {cat:"chat", name:"Gemini", domain:"gemini.google.com", star:4,
  maker:"Google", year:"2023年", env:"Web／iOS／Android", price:"無料〜／AI Plus <b>約770円</b>・Ultra <b>約15,500円〜</b>（月）",
  lead:"Googleエコシステムとの統合が武器。マルチモーダルの優等生",
- review:"YouTube動画の要約、Gmail・ドキュメント連携、超長文コンテキストと、Google製ならではの足回りの良さが光る。Gemini 3.1 Pro／3.6 Flashへの刷新でマルチモーダル性能はさらに向上、価格帯も再編され入門プランが値下げされた。無料枠の太さも魅力で、Googleサービスに浸かっているユーザーほど導入効果が大きい。",
+ review:"YouTube動画の要約、Gmail・ドキュメント連携、超長文コンテキストと、Google製ならではの足回りの良さが光る。2026年9月に一般提供の始まったGemini 3.8 Flashで日常使いの速度と賢さが底上げされ、9月末には次世代「Gemini 4 Argon」も（まずはサイバー防御向けの限定提供で）お披露目された。価格帯も再編され入門プランが値下げされている。無料枠の太さも魅力で、Googleサービスに浸かっているユーザーほど導入効果が大きい。",
  pros:["動画・画像を含む資料の読解力","Googleサービスとのシームレス連携"], cons:["回答の個性はやや薄め。尖った文体は苦手"],
  axes:[9,9,9,8], tags:["Google製","長文読解","マルチモーダル"]},
 {cat:"chat", name:"Grok", domain:"grok.com", star:3,
  maker:"xAI", year:"2023年", env:"Web／iOS／Android／X内", price:"無料枠あり／Lite <b>10ドル</b>・SuperGrok <b>30ドル</b>・Heavy <b>300ドル</b>（月）",
  lead:"X直結のリアルタイム性能。「いま」を訊くならこの1台",
- review:"X（旧Twitter）のタイムラインと直結し、トレンドや速報など鮮度勝負の質問に強い異色機。最新のGrok 4.5で汎用性能も大きく底上げされ、廉価プラン「SuperGrok Lite」の新設で導入の敷居も下がった。検閲少なめの応答スタイルも独特の持ち味で、他機が口ごもる話題にも切り込んでくる。",
+ review:"X（旧Twitter）のタイムラインと直結し、トレンドや速報など鮮度勝負の質問に強い異色機。2026年9月公開のGrok 4.7では50万トークンの長大なコンテキストを扱えるようになり、廉価プラン「SuperGrok Lite」の新設で導入の敷居も下がった。検閲少なめの応答スタイルも独特の持ち味で、他機が口ごもる話題にも切り込んでくる。",
  pros:["リアルタイム情報の取り込みはほぼ独壇場","歯に衣着せぬ応答キャラクター"], cons:["事実関係の裏取りは他機より慎重に"],
  axes:[8,7,8,7], tags:["X連携","リアルタイム情報"]},
 {cat:"chat", name:"Perplexity", domain:"perplexity.ai", star:4,
@@ -495,7 +530,7 @@ const TOOLS = [
 {cat:"chat", name:"Le Chat", domain:"mistral.ai", star:3,
  maker:"Mistral AI（仏）", year:"2023年", env:"Web／iOS／Android", price:"無料〜／Pro <b>約15ドル</b>（月）",
  lead:"欧州発の俊足モデル。軽快なレスポンスが身上",
- review:"フランスMistral製。応答速度の速さと軽快な使用感が最大の持ち味で、サクサク往復する壁打ち用途に向く。欧州系らしくデータ主権への配慮も売りのひとつ。最上位勢と比べると重厚な推論では一歩譲るが、無料枠の気前の良さも含め「2台目」として優秀だ。",
+ review:"フランスMistral製。応答速度の速さと軽快な使用感が最大の持ち味で、サクサク往復する壁打ち用途に向く。欧州系らしくデータ主権への配慮も売りのひとつ。2026年10月には1兆パラメータ級の「Mistral Large 4」をプレビュー公開し（オープンウェイト版も予告）、最上位勢への追撃姿勢を鮮明にした。重厚な推論ではまだ一歩譲る場面もあるが、無料枠の気前の良さも含め「2台目」として優秀だ。",
  pros:["体感速度はトップクラス","無料枠が太く気軽に使える"], cons:["複雑な長考タスクは最上位勢に一歩譲る"],
  axes:[7,9,9,7], tags:["高速","軽量","Mistral"]},
 
@@ -503,15 +538,15 @@ const TOOLS = [
 {cat:"research", name:"Gemini Notebook", domain:"notebooklm.google.com", star:5,
  maker:"Google", year:"2023年", env:"Web／iOS／Android", price:"無料〜／Pro（Google AIプラン内）",
  lead:"手持ち資料が「専属解説者」になる。研究ノートの革命機（旧NotebookLM）",
- review:"PDF・スライド・動画・URLを読み込ませると、その資料だけを根拠に答えるAIノートが出来上がる。2026年7月に「Gemini Notebook」へ改名し、コード実行やメモリー機能を備えた大型アップデートを実施。ハルシネーションを資料内に封じ込める設計は健在で、出典箇所へのジャンプも快適。資料を対話形式の音声番組に変換する音声概要（AIポッドキャスト）は一度聴くと手放せない飛び道具だ。",
+ review:"PDF・スライド・動画・URLを読み込ませると、その資料だけを根拠に答えるAIノートが出来上がる。2026年7月に「Gemini Notebook」へ改名し、コード実行やメモリー機能を備えた大型アップデートを実施。9月には単語カード・クイズの自動作成や、80以上の言語に対応した60秒の「Short Video Overviews」も加わり、学習ツールとしての顔も強まった。ハルシネーションを資料内に封じ込める設計は健在で、出典箇所へのジャンプも快適。資料を対話形式の音声番組に変換する音声概要（AIポッドキャスト）は一度聴くと手放せない飛び道具だ。",
  pros:["回答の根拠が常に手元資料に紐づく","資料→音声番組の自動変換が強力"], cons:["読み込ませた資料の外側は答えない（仕様）"],
  axes:[9,10,9,8], tags:["資料読み込み","自動要約","AIポッドキャスト","旧NotebookLM"]},
 {cat:"research", name:"Elicit", domain:"elicit.com", star:4,
- maker:"Elicit", year:"2021年", env:"Web", price:"無料〜／Plus <b>12ドル</b>（月）",
+ maker:"Elicit", year:"2021年", env:"Web", price:"無料〜／Pro <b>49ドル</b>・Scale <b>169ドル</b>（月・年払い）",
  lead:"論文検索のド定番。リサーチクエスチョンから一直線",
- review:"研究上の問いを投げると関連論文を引き当て、各論文の要点・手法・サンプルサイズを表形式で並べて比較できる。文献レビューの初動を数日から数時間に圧縮する実力は本物で、研究者・大学院生の定番装備になった。要約の精度も年々向上している。",
- pros:["論文の要点を表で横断比較できる","システマティックレビューの初動が爆速に"], cons:["日本語文献のカバレッジは限定的"],
- axes:[8,8,8,7], tags:["論文検索","文献調査"]},
+ review:"研究上の問いを投げると関連論文を引き当て、各論文の要点・手法・サンプルサイズを表形式で並べて比較できる。文献レビューの初動を数日から数時間に圧縮する実力は本物で、研究者・大学院生の定番装備になった。要約の精度も年々向上している。なお料金体系は無料のBasicと年払いのPro／Scaleに整理され、以前の安価なPlusプランは姿を消した。",
+ pros:["論文の要点を表で横断比較できる","システマティックレビューの初動が爆速に"], cons:["有料はPro 49ドルからと個人にはやや重い。日本語文献も手薄"],
+ axes:[8,6,8,7], tags:["論文検索","文献調査"]},
 {cat:"research", name:"Consensus", domain:"consensus.app", star:4,
  maker:"Consensus", year:"2022年", env:"Web／iOS", price:"無料〜／Premium <b>約9ドル</b>（月）",
  lead:"「科学的にどうなの？」に論文ベースで即答",
@@ -535,13 +570,19 @@ const TOOLS = [
 {cat:"image", name:"ChatGPT Images", domain:"openai.com", star:5,
  maker:"OpenAI", year:"2024年", env:"ChatGPT内（Web／アプリ）", price:"ChatGPTプラン内（無料枠あり）",
  lead:"日本語の指示と文字描画に強い。「伝わる画像」の決定版",
- review:"会話の文脈を理解したまま画像を生成・修正できる統合型ならではの強みが光る。「ChatGPT Images 2.0」（GPT Image 2）への刷新で2K解像度・8枚一括生成・自己検証機能を獲得し、品質と実用性が一段引き上がった。日本語テキストの描画精度と指示追従性は健在で、ポスター・資料・サムネイルなど「文字の入る実用画像」で頭ひとつ抜けている。",
+ review:"会話の文脈を理解したまま画像を生成・修正できる統合型ならではの強みが光る。4月の「Images 2.0」で2K解像度・8枚一括生成・自己検証機能を獲得し、9月の「Images 2.5」では生成が最大50%高速化、編集精度も向上した。日本語テキストの描画精度と指示追従性は健在で、ポスター・資料・サムネイルなど「文字の入る実用画像」で頭ひとつ抜けている。",
  pros:["日本語の文字入れ精度はトップクラス","会話しながら修正を重ねられる"], cons:["芸術的な画作りの極みはMidjourneyに譲る"],
  axes:[9,9,10,8], tags:["日本語に強い","文字描画","ポスター向き"]},
+{cat:"image", name:"Nano Banana", domain:"gemini.google.com", star:4, isNew:true,
+ maker:"Google DeepMind", year:"2025年", env:"Geminiアプリ／AI Studio／API", price:"Geminiで<b>無料</b>から利用可／API従量",
+ lead:"Geminiの標準画像エンジン。会話で直していく編集力が武器",
+ review:"「Nano Banana」の愛称で知られるGoogleの画像生成・編集モデル。2026年2月公開の「Nano Banana 2」がGeminiアプリの標準画像モデルとなり、無料で誰でも使える。10月には改良版「2.1」がAPIで正式版になった。人物や商品の見た目を保ったまま「背景だけ変えて」「服の色を替えて」と会話で修正を重ねていける編集力に定評があり、ChatGPT Imagesの最大のライバルと言っていい。",
+ pros:["無料で使えるトップクラスの画像編集","人物・商品の一貫性を保った修正が得意"], cons:["芸術的な画作りの極みはMidjourneyに譲る"],
+ axes:[9,10,10,8], tags:["Google","画像編集","無料で使える"]},
 {cat:"image", name:"Midjourney", domain:"midjourney.com", star:5,
  maker:"Midjourney", year:"2022年", env:"Web／Discord", price:"<b>10〜120ドル</b>（月）",
  lead:"芸術性の最高峰。「絵として美しい」を求めるならまずこれ",
- review:"光・質感・構図のセンスは依然として業界の基準器。デフォルトで出てくる画の「画力」が他と一線を画す。最新のV8.1ではHD 2K出力と生成速度の向上が図られ、基準器としての地位をさらに固めた。スタイルリファレンスやパーソナライズ機能で自分好みの絵柄を育てる楽しさもあり、ビジュアル主導の制作者なら契約して損のない1台だ。",
+ review:"光・質感・構図のセンスは依然として業界の基準器。デフォルトで出てくる画の「画力」が他と一線を画す。V8系ではHD 2K出力と生成速度の向上が図られ（現行のデフォルトはV8.2）、基準器としての地位をさらに固めた。スタイルリファレンスやパーソナライズ機能で自分好みの絵柄を育てる楽しさもあり、ビジュアル主導の制作者なら契約して損のない1台だ。",
  pros:["デフォルト出力の美しさは別格","スタイル制御・画風育成の奥深さ"], cons:["無料枠なし。完全サブスク制"],
  axes:[10,8,8,8], tags:["芸術性最高峰","ハイクオリティ"]},
 {cat:"image", name:"FLUX", domain:"bfl.ai", star:4,
@@ -597,15 +638,21 @@ const TOOLS = [
 {cat:"video", name:"Google Veo", domain:"deepmind.google", star:5, hot:true,
  maker:"Google DeepMind", year:"2024年", env:"Gemini／Flow／API", price:"Google AI Plus／Ultraプラン内（Ultraは月額2段階）",
  lead:"動画生成の現在最高峰。音まで出る「完パケ」志向",
- review:"物理挙動の整合性、プロンプト追従、そして映像と同期した効果音・セリフの同時生成——総合点で現在の頂点に立つ。最新のVeo 3.1でさらに精度が向上し、1人の人間が「画と音の揃ったカット」を一発出しできる衝撃は健在だ。映像制作ツールFlowとの連携でシーン単位の構成まで面倒を見る、Googleの本気が詰まった1台である。",
+ review:"物理挙動の整合性、プロンプト追従、そして映像と同期した効果音・セリフの同時生成——総合点で現在の頂点に立つ。現行のVeo 3.1に加え、会話で編集できる動画モデル「Gemini Omni」（8月の1.1 Flashで最大40秒のシーン延長・4K対応）も加わり、Googleの動画ラインナップは二枚看板に。1人の人間が「画と音の揃ったカット」を一発出しできる衝撃は健在だ。映像制作ツールFlowとの連携でシーン単位の構成まで面倒を見る、Googleの本気が詰まった1台である。",
  pros:["映像と音声の同時生成に対応","物理・構図の破綻が圧倒的に少ない"], cons:["本格運用は上位プラン前提でコスト高め"],
  axes:[10,7,8,8], tags:["最高峰クラス","Google","音声同時生成"]},
 {cat:"video", name:"Kling AI", domain:"klingai.com", star:5, hot:true,
  maker:"Kuaishou（快手）", year:"2024年", env:"Web／アプリ", price:"無料枠〜／<b>10ドル〜</b>（月）",
  lead:"キャラクター演技の名手。人物が「芝居」をする",
- review:"人物の表情・仕草・感情表現のリアリティで一目置かれる中国Kuaishou製。キャラクターが画面の中で「芝居」をする感覚は本機ならではだ。最新の「Kling 3.0 Turbo+Omni」で4Kネイティブ出力と多言語音声対応を獲得し、演出面の武装がさらに厚くなった。無料枠で実力を確かめられるのもうれしい。",
+ review:"人物の表情・仕草・感情表現のリアリティで一目置かれる中国Kuaishou製。キャラクターが画面の中で「芝居」をする感覚は本機ならではだ。6月の「Kling 3.0 Turbo+Omni」で4Kネイティブ出力と多言語音声対応を獲得し、9月末には次世代「Kling 4.0 Flash」を上位会員に先行公開。最大30秒・4K HDRの正式版も10月に控える。無料枠で実力を確かめられるのもうれしい。",
  pros:["人物の演技・感情表現は随一","リップシンク等の演出機能が充実"], cons:["混雑時の生成待ち時間は覚悟したい"],
  axes:[10,9,8,8], tags:["キャラ演技","人物表現"]},
+{cat:"video", name:"Seedance", domain:"seed.bytedance.com", star:4, isNew:true,
+ maker:"ByteDance（Seed）", year:"2025年", env:"Dreamina／即夢／豆包／API（BytePlus）", price:"Dreamina等のプラン内／API従量",
+ lead:"TikTokの親会社が放つ刺客。30秒一発撮りの長尺力",
+ review:"TikTokを擁するByteDanceのSeedチームによる動画生成モデル。2026年7月末公開の「Seedance 2.5」は1回の生成で最大30秒まで撮り切れる長尺力と、画像・動画・音声の参照素材をまとめて読み込める柔軟さで一気に存在感を高めた。消費者向けにはDreamina（海外）や即夢・豆包（中国）から使え、Runwayなど他社のハブにも組み込まれるなど、動画生成の主役級に食い込みつつある。",
+ pros:["1回で最大30秒の長尺生成","画像・動画・音声の参照を多数入れられる"], cons:["API（BytePlus）は米国非対応など提供地域に制約"],
+ axes:[9,8,8,8], tags:["ByteDance","長尺生成","参照素材"]},
 {cat:"video", name:"Runway", domain:"runwayml.com", star:4,
  maker:"Runway", year:"2018年", env:"Web／iOS", price:"無料枠〜／<b>12ドル〜</b>（月）",
  lead:"映像制作の老舗にして定番。他社モデルも束ねる「ハブ」へ進化",
@@ -615,13 +662,13 @@ const TOOLS = [
 {cat:"video", name:"Sora", domain:"openai.com", star:3,
  maker:"OpenAI", year:"2024年", env:"ChatGPT内（Web／iOS）※単体アプリは終了", price:"ChatGPT Plus／Pro内（単体プランなし）",
  lead:"世界観の構築力で魅せた動画モデル。単体サービスは終了しChatGPTへ統合",
- review:"プロンプトから「世界ごと」立ち上げる構成力が持ち味だったOpenAI製。だが単体のSoraアプリ／サイトは2026年4月26日に提供終了し、Sora2 APIも同年9月末で終了予定と発表された（2026年7月時点で後継の独立製品は未発表）。ストーリーボードやカメオ機能を使った動画生成そのものはChatGPT本体、特にProプランに統合される形で存続しており、動画機能を使いたい場合はChatGPT経由が基本になった。",
+ review:"プロンプトから「世界ごと」立ち上げる構成力が持ち味だったOpenAI製。だが単体のSoraアプリ／サイトは2026年4月26日に提供終了し、Sora 2 APIも2026年9月24日での廃止が告知されていた（2026年10月時点で後継の独立製品は未発表）。ストーリーボードやカメオ機能を使った動画生成そのものはChatGPT本体、特にProプランに統合される形で存続しており、動画機能を使いたい場合はChatGPT経由が基本になった。",
  pros:["ChatGPT Pro契約者はそのまま動画生成を利用できる","世界観・空気感の表現は個性的"], cons:["単体サービスとしては終了。動向を要フォロー"],
  axes:[8,7,7,6], tags:["OpenAI","ChatGPTに統合","単体サービス終了"]},
 {cat:"video", name:"Hailuo AI", domain:"hailuoai.video", star:4,
  maker:"MiniMax", year:"2024年", env:"Web", price:"無料枠〜／<b>15ドル〜</b>（月）",
  lead:"映画風のルックが得意。シネマティック専門の照明部",
- review:"ライティングと色のまとまりに「映画の画」の風格があるMiniMax製。最新フラッグシップ「Hailuo 2.3」で被写界深度やレンズ感の演出がさらに巧みになった。人物のダイナミックな動きにも強く、無料枠でそのルックを体感してから判断しても遅くない。開発元MiniMaxは2026年1月に香港上場を果たし、開発体制は一段と盤石になった。",
+ review:"ライティングと色のまとまりに「映画の画」の風格があるMiniMax製。2026年7月末には後継モデル「MiniMax H3」（2K・最大15秒・音声付き）を投入し、8月にはそのオープンウェイト版まで公開する大盤振る舞いを見せた。人物のダイナミックな動きにも強く、無料枠でそのルックを体感してから判断しても遅くない。開発元MiniMaxは2026年1月に香港上場を果たし、開発体制は一段と盤石になった。",
  pros:["映画的なライティングと色設計","ダイナミックな人物アクション"], cons:["長尺・複雑な構成は複数カット合成が前提"],
  axes:[9,8,8,7], tags:["映画風","シネマティック"]},
 {cat:"video", name:"PixVerse", domain:"pixverse.ai", star:3,
@@ -689,17 +736,23 @@ const TOOLS = [
 
 // ============ 06 MUSIC ============
 {cat:"music", name:"Suno", domain:"suno.com", star:5,
- maker:"Suno", year:"2023年", env:"Web／iOS／Android", price:"無料〜／Pro <b>10ドル</b>（月）",
+ maker:"Suno", year:"2023年", env:"Web／iOS／Android", price:"無料〜／Pro <b>10ドル</b>・Premier <b>30ドル</b>（月）",
  lead:"AI作曲ブームの火付け役。歌モノ一発生成の代名詞",
- review:"スタイル指定と歌詞からボーカル入りフル尺楽曲を生成する体験は、初見の衝撃から実用の段階へ進んだ。最新のv5.5では日本語歌唱の自然さがさらに向上し、カスタムモードでの作り込み、パート差し替えなど制作機能も着実に拡充。「とりあえず曲の形にする」速度では並ぶものがない。レーベル各社との訴訟は係争中の部分も残るため、商用利用は有料プラン前提かつ規約確認を忘れずに。",
- pros:["歌詞→フル尺楽曲の生成速度と完成度","日本語ボーカルの自然さが向上中"], cons:["商用利用は有料プラン+規約確認が前提"],
- axes:[9,9,10,7], tags:["ボーカル曲","作詞作曲"]},
+ review:"スタイル指定と歌詞からボーカル入りフル尺楽曲を生成する体験は、初見の衝撃から実用の段階へ進んだ。2026年9月にはWarner・BMGらと共同開発した新世代「v6」シリーズを投入（v6-miniは無料ユーザーも利用可）し、旧モデルは一斉に引退した。一方で9月からダウンロード数に月間上限（Pro月20曲・Premier月60曲）が設けられ、UMG・Sonyとの訴訟は2件目の提訴に発展。商用利用は有料プラン前提かつ規約確認を忘れずに。",
+ pros:["歌詞→フル尺楽曲の生成速度と完成度","Warner・BMG公認の新世代v6シリーズ"], cons:["DL数に月間上限。UMG・Sonyとは係争継続中"],
+ axes:[9,8,10,7], tags:["ボーカル曲","作詞作曲","v6"]},
 {cat:"music", name:"Udio", domain:"udio.com", star:4,
  maker:"Udio", year:"2024年", env:"Web", price:"無料〜／<b>10ドル</b>（月）",
  lead:"音質志向の本格派。Sunoの最大のライバル",
- review:"元Google DeepMindの研究者らが立ち上げた、楽曲品質の高さで評価されるSunoの好敵手。特にボーカルの質感と楽器の分離感に「音楽として聴ける」説得力がある。2025年秋にUMGと和解しライセンス契約を締結、2026年中の正式ライセンス版プラットフォーム始動が予定されるなど権利面の整理が進行中で、Standardプランのクレジットも倍増した。Sony・Warnerとはなお係争中のため最新動向は要ウォッチだ。",
- pros:["ボーカル・楽器の音質に説得力","部分再生成で曲を練り込める"], cons:["Sony・Warnerとの権利係争は継続中"],
+ review:"元Google DeepMindの研究者らが立ち上げた、楽曲品質の高さで評価されるSunoの好敵手。特にボーカルの質感と楽器の分離感に「音楽として聴ける」説得力がある。2025年秋にUMG、同年11月にWarnerと相次いで和解し、ライセンス版プラットフォームへの移行を準備中（2026年10月時点で正式始動は未発表）。Standardプランのクレジットも倍増した。残るSonyとは係争が続いており、最新動向は要ウォッチだ。",
+ pros:["ボーカル・楽器の音質に説得力","部分再生成で曲を練り込める"], cons:["Sonyとの権利係争は継続中"],
  axes:[9,8,8,7], tags:["高品質","本格志向"]},
+{cat:"music", name:"Google Lyria", domain:"deepmind.google", star:4, isNew:true,
+ maker:"Google DeepMind", year:"2023年", env:"Geminiアプリ／Flow Music／AI Studio／API", price:"Geminiで<b>無料</b>から利用可／API従量",
+ lead:"Geminiに話しかければ歌入りフル尺。巨人が放つ作曲エンジン",
+ review:"Google DeepMindの音楽生成モデル。2026年9月に最新版「Lyria 3.5」がGeminiアプリ（Web・スマホ）、Gemini API、Flow Music、AI Studioで全ユーザーに開放され、チャット感覚で歌入りのフル尺楽曲を作れるようになった。普段使いのGeminiからそのまま曲が出てくる導線の短さは、専業サービスにはない強みだ。プラン別の利用枠や商用条件は公式ページで要確認。",
+ pros:["Geminiから誰でも即作曲できる導線の短さ","API・Flow Musicなど開発・制作環境にも展開"], cons:["プラン別の利用枠・商用条件は公式で要確認"],
+ axes:[8,9,9,7], tags:["Google","Gemini連携","ボーカル曲"]},
 {cat:"music", name:"AIVA", domain:"aiva.ai", star:3,
  maker:"AIVA Technologies（ルクセンブルク）", year:"2016年", env:"Web／デスクトップ", price:"無料〜／<b>約11ユーロ〜</b>（月）",
  lead:"劇伴・クラシック系の老舗。MIDIで渡せる職人気質",
@@ -735,7 +788,7 @@ const TOOLS = [
 {cat:"vocal", name:"VoiSona", domain:"voisona.com", star:4,
  maker:"テクノスピーチ（日本）", year:"2022年", env:"Win／Mac（プラグイン対応）", price:"無料プランあり／Talk版 買切<b>9,900円</b>・月額<b>660円〜</b>",
  lead:"日本語歌唱の自然さで勝負する国産有力株",
- review:"名古屋工業大学系の技術をルーツに持つテクノスピーチ製。日本語歌唱の発音とニュアンスの自然さに定評があり、DAWにプラグインとして挿せる設計が国産らしい実務目線だ。基本無料で始められる敷居の低さに加え、新規ボイスライブラリの追加も続き、国産AI歌唱の有力株として地歩を固めている。",
+ review:"名古屋工業大学系の技術をルーツに持つテクノスピーチ製。日本語歌唱の発音とニュアンスの自然さに定評があり、DAWにプラグインとして挿せる設計が国産らしい実務目線だ。基本無料で始められる敷居の低さに加え、新規ボイスライブラリの追加も続く（2026年8月には新歌声「七柊」を発表、12月発売予定）。国産AI歌唱の有力株として地歩を固めている。",
  pros:["日本語歌唱の自然な発音とニュアンス","DAWプラグインとして動作"], cons:["ボイスの選択肢はまだ発展途上"],
  axes:[8,9,8,8], tags:["日本語向き","自然な歌唱","国産"]},
 {cat:"vocal", name:"CeVIO AI", domain:"cevio.jp", star:3,
@@ -755,7 +808,7 @@ const TOOLS = [
 {cat:"voice", name:"ElevenLabs", domain:"elevenlabs.io", star:5,
  maker:"ElevenLabs", year:"2022年", env:"Web／API／iOS／Android", price:"無料〜／<b>5ドル〜</b>（月）",
  lead:"世界最高峰の音声生成。感情表現の次元が違う",
- review:"多言語対応・声のクローン・感情表現のすべてで世界の頂点を走る。日本語の読み上げも抑揚と間の取り方が自然で、ナレーション・オーディオブック・キャラボイスまで実戦投入できる完成度だ。プランがStarter〜Businessまで多段階に整理され、用途に応じて選びやすくなった。効果音生成や会話エージェントへの拡張も早く、音声AIの総合プラットフォームへ進化中。月5ドルから入門できる価格設定もえらい。",
+ review:"多言語対応・声のクローン・感情表現のすべてで世界の頂点を走る。日本語の読み上げも抑揚と間の取り方が自然で、ナレーション・オーディオブック・キャラボイスまで実戦投入できる完成度だ。2026年9月には90以上の言語に対応する新モデル「Eleven v4」と低遅延版「v4 Turbo」を投入し、無料アカウントでも使える太っ腹ぶり。効果音生成や会話エージェントへの拡張も早く、音声AIの総合プラットフォームへ進化中。月5ドルから入門できる価格設定もえらい。",
  pros:["感情・抑揚の表現力は世界最高峰","声クローンから効果音まで守備範囲が広い"], cons:["ヘビーユースでは文字数上限との戦いに"],
  axes:[10,8,9,9], tags:["世界最高峰","多言語","感情表現"]},
 {cat:"voice", name:"VOICEVOX", domain:"voicevox.hiroshiba.jp", star:4,
@@ -770,38 +823,44 @@ const TOOLS = [
  review:"声を書体のように選んで使う「声のフォント化」という発想が秀逸な国産サービス。数千種を超える声の品揃えと、自分の声を収録してAI音声化する手軽さが特徴だ。病気で声を失う人の声を残す取り組みなど社会的な活動でも知られ、応援したくなる1社。ビジネス向けの読み上げ用途で手堅い選択肢になる。",
  pros:["膨大な声の品揃えから選べる","自分の声のAI化が手軽"], cons:["演技的な表現力は専業最上位に一歩"],
  axes:[7,8,9,7], tags:["日本語向き","声のフォント"]},
-{cat:"voice", name:"PlayHT", domain:"play.ht", star:3,
- maker:"PlayHT", year:"2016年", env:"Web／API", price:"無料〜／<b>約29ドル〜</b>（月）",
- lead:"ナレーション・読み上げ特化の堅実派",
- review:"記事の音声化やナレーション制作を出自とする老舗で、英語圏のボイスオーバー用途で堅実な評価を持つ。リアルタイム会話向けの低遅延APIにも注力しており、音声ボット開発の部品としての存在感が増している。日本語対応も進むが、現状は英語コンテンツのナレーション量産が主戦場だ。",
- pros:["英語ナレーションの安定した品質","低遅延APIで会話ボット開発にも対応"], cons:["価格はやや強気。日本語は発展途上"],
- axes:[7,6,8,7], tags:["ナレーション","読み上げ"]},
 
 // ============ 09 DEV ============
 {cat:"dev", name:"Cursor", domain:"cursor.com", star:5, hot:true,
- maker:"Anysphere", year:"2023年", env:"Win／Mac／Linux（VS Codeベース）", price:"無料〜／Pro <b>20ドル</b>・Pro+ <b>60ドル</b>・Ultra <b>200ドル</b>（月・従量制）",
+ maker:"Anysphere（SpaceX傘下）", year:"2023年", env:"Win／Mac／Linux（VS Codeベース）", price:"無料〜／Pro <b>20ドル</b>・Pro+ <b>60ドル</b>・Ultra <b>200ドル</b>（月・従量制）",
  lead:"AI IDEの定番。エディタとAIの一体感で開発体験を塗り替えた",
- review:"VS Codeをベースに、補完・チャット・エージェントをエディタ体験として再設計した現代の標準機。コードベース全体を理解した上での複数ファイル編集、先回りしてくる賢い補完と、「AIと書く」感覚の完成度は頭ひとつ抜けている。トークン消費ベースの従量課金へ移行し上位プランも拡充されたが、エージェントモードの強化ペースは今も急速で、AI開発の入口としてまず勧められる1台だ。",
+ review:"VS Codeをベースに、補完・チャット・エージェントをエディタ体験として再設計した現代の標準機。コードベース全体を理解した上での複数ファイル編集、先回りしてくる賢い補完と、「AIと書く」感覚の完成度は頭ひとつ抜けている。2026年8月にはSpaceXによる約600億ドル（全額株式）での買収が完了し、SpaceXのAI部門の傘下に入るという業界最大級の再編の主役になった。プラン価格は据え置きで、AI開発の入口としてまず勧められる1台であることは変わらない。",
  pros:["補完からエージェントまでの一体感","VS Code資産をそのまま引き継げる"], cons:["ヘビーユースでは上位プランへの誘惑が強い"],
  axes:[10,8,9,9], tags:["AI IDE定番","エディタ一体型"]},
 {cat:"dev", name:"Claude Code", domain:"claude.com", star:5,
  maker:"Anthropic", year:"2025年", env:"CLI／VS Code／JetBrains／Web", price:"Pro／Maxプラン内 or API従量",
  lead:"ターミナルに棲むAIプログラマー。任せて任せられる自律性",
- review:"ターミナルで動くエージェント型の代表格。コードベース全体を自力で探索し、計画を立て、実装してテストまで回す自律性の高さが持ち味だ。サブエージェントのネスト階層が拡張されバックグラウンド実行も標準化されるなど、任せられる作業範囲は着実に広がっている。基盤モデルもOpus 5・Sonnet 5・Fable 5・Haiku 4.5の「Claude 5」ファミリーに刷新され、「隣に座るプログラマー」としての完成度がさらに増した。スキルやフック等の拡張機構も厚く、開発フローの自動化基盤としても化ける。",
+ review:"ターミナルで動くエージェント型の代表格。コードベース全体を自力で探索し、計画を立て、実装してテストまで回す自律性の高さが持ち味だ。サブエージェントのネスト階層が拡張されバックグラウンド実行も標準化されるなど、任せられる作業範囲は着実に広がっている。基盤モデルもOpus 5.5・Sonnet 5.5・Haiku 5.5・Fable 5.1の最新世代に刷新され、「隣に座るプログラマー」としての完成度がさらに増した。スキルやフックに加え、2026年10月にはプラグインで画面や挙動まで作り替えられる「Mods」やマーケットプレイスからの導入にも対応し、開発フローの自動化基盤としての拡張性は群を抜く。",
  pros:["探索→計画→実装→検証の自律性","シェル直結で既存開発フローに馴染む"], cons:["CLI文化に馴染みがないと最初は戸惑う"],
  axes:[10,8,7,10], tags:["AIプログラマー","エージェント型","ターミナル"]},
+{cat:"dev", name:"OpenAI Codex", domain:"openai.com", star:4, isNew:true,
+ maker:"OpenAI", year:"2025年", env:"CLI／IDE拡張／Web（ChatGPT内）／アプリ", price:"ChatGPT Plus（<b>20ドル</b>）以上に付属",
+ lead:"ChatGPTの契約でそのまま使えるコーディングエージェント",
+ review:"OpenAIのコーディングエージェント。ターミナルで動くCLI、VS Codeなどのエディタ拡張、クラウド上で複数タスクを並列に回すWeb版を、ひとつのChatGPTアカウントで使い分けられる。追加契約なしでChatGPT Plusから使い始められる手軽さが効いて利用者は急拡大しており、週300万人超が使うと報じられる。GPT-6世代のモデルを最速で開発に投入できるのも強みだ。",
+ pros:["ChatGPTの契約だけで始められる","CLI・エディタ・クラウドを1アカウントで横断"], cons:["ヘビーに回すと上位プランの利用上限が気になる"],
+ axes:[9,9,8,8], tags:["エージェント型","OpenAI","クラウド並列実行"]},
+{cat:"dev", name:"Google Antigravity", domain:"antigravity.google", star:4, isNew:true,
+ maker:"Google", year:"2025年", env:"Win／Mac／Linux", price:"個人は<b>無料</b>／上位枠はGoogle AIプラン内",
+ lead:"エージェントを「監督」するGoogle製の次世代IDE",
+ review:"Googleが送り込んだエージェント主導型のIDE。普通のエディタ画面に加えて、複数のエージェントに並行して仕事を割り振り、進み具合を見守る「マネージャー」画面を備え、ブラウザを操作しての動作確認までエージェントに任せられる。I/O 2026で2.0へ進化し、個人なら無料で最新のGeminiモデルを使い倒せるコスパは驚異的だ。",
+ pros:["個人は無料で最新Geminiを使える","複数エージェントの並行作業を一望できる"], cons:["Googleの製品整理（Gemini CLIからの移行など）の動向は要確認"],
+ axes:[8,10,8,8], tags:["エージェント型","Google","無料"]},
 {cat:"dev", name:"GitHub Copilot", domain:"github.com", star:4,
  maker:"GitHub（Microsoft）", year:"2021年", env:"VS Code／JetBrains／Visual Studio等", price:"無料枠〜／Pro <b>10ドル</b>・Pro+ <b>39ドル</b>・Max <b>100ドル</b>（月・従量課金制）",
  lead:"AIコーディングの開祖にして安定の老舗",
  review:"AIペアプログラミングという概念を世に広めた開祖であり、エディタに溶け込む補完の安定感は今も健在。2026年6月から利用量に応じたクレジット課金へ移行し、プラン価格自体は維持しつつも中身は従量制寄りに変化した。エージェント機能やマルチモデル対応で最新トレンドも着実に取り込み、GitHubとの統合の深さと組織導入のしやすさ——「全員に配る標準装備」としての完成度はさすがの一言。",
  pros:["月10ドルで主要機能が揃うコスパ","GitHub統合と組織導入のしやすさ"], cons:["尖った自律性は専業エージェント勢に譲る"],
  axes:[8,9,9,8], tags:["補完特化","GitHub純正"]},
-{cat:"dev", name:"Windsurf", domain:"windsurf.com", star:4,
- maker:"Windsurf（Cognition AI傘下）", year:"2024年", env:"Win／Mac／Linux", price:"無料〜／<b>20ドル〜</b>（月）",
- lead:"自律エージェントを前面に押し出すAIエディタ",
- review:"エージェント機能「Cascade」を中核に据え、コードベースの把握から複数ファイル編集までの流れをスムーズに見せる設計が持ち味。2025年12月にDevin開発元のCognition AIに買収され経営基盤が安定、独自モデル「SWE-1.5」の搭載も進む一方、2026年3月には料金がクレジット制から日次・週次クォータ制へ変更され実質値上げとなった。Cursorよりも「任せる」方向に振った操作感で、エージェント主導の開発スタイルを試したい層に刺さる。",
- pros:["エージェント主導のスムーズな操作感","Cognition AI傘下で開発体制が安定"], cons:["2026年3月の値上げでコスパはやや後退"],
- axes:[8,8,9,8], tags:["自律開発","AIエディタ"]},
+{cat:"dev", name:"Devin Desktop", domain:"devin.ai", star:4,
+ maker:"Cognition AI（旧Windsurf）", year:"2024年", env:"Win／Mac／Linux", price:"無料〜／Pro <b>20ドル</b>（月）",
+ lead:"旧Windsurf。自律エージェント「Devin」を手元のエディタで",
+ review:"AIエディタ「Windsurf」として人気を集めたのち、2025年12月にDevin開発元のCognition AIに買収され、2026年6月に「Devin Desktop」へ改名した。7月には看板だったエージェント機能「Cascade」が終了し、Devinをローカルで動かす「Devin Local」に置き換わっている。独自モデル「SWE-1.5」も搭載し、Cursorよりも「任せる」方向に振った操作感は健在。エージェント主導の開発スタイルを試したい層に刺さる。",
+ pros:["エージェント主導のスムーズな操作感","Devinと地続きの自律開発体験"], cons:["改名・機能入れ替えが続き情報が古くなりやすい"],
+ axes:[8,8,8,8], tags:["自律開発","AIエディタ","旧Windsurf"]},
 {cat:"dev", name:"Aider", domain:"aider.chat", star:4,
  maker:"OSS（Paul Gauthier）", year:"2023年", env:"CLI（Win／Mac／Linux）", price:"<b>無料</b>（OSS）＋APIコスト実費",
  lead:"ターミナル派のAIペアプロ。Git連携の設計が秀逸",
@@ -841,9 +900,9 @@ const TOOLS = [
  pros:["対応サービス数は業界随一","ノーコードで最速の立ち上がり"], cons:["本格運用時の料金は競合より割高"],
  axes:[8,6,9,8], tags:["定番","連携数最多級"]},
 {cat:"auto", name:"Activepieces", domain:"activepieces.com", star:3,
- maker:"Activepieces", year:"2022年", env:"セルフホスト／クラウド", price:"セルフホスト<b>無料</b>（OSS）／クラウドあり",
+ maker:"Activepieces", year:"2022年", env:"セルフホスト／クラウド", price:"セルフホスト<b>無料</b>（OSS）／クラウド Plus <b>20ドル</b>・Team <b>200ドル</b>（月）",
  lead:"オープンソース自動化の新鋭。自前派の堅実な選択肢",
- review:"MITライセンスのオープンソース自動化基盤で、n8nよりシンプルな操作感を志向する新鋭。コミュニティ製の「ピース」で対応サービスを拡張していくエコシステム設計が今風だ。クラウド版は無料のアクティブフロー数枠を使い切ると1フローあたり従量課金される方式に整理され、AIエージェント機能の強化も続く。「自前で持てる自動化」の選択肢として、小規模チームの導入事例が着実に増えている。",
+ review:"MITライセンスのオープンソース自動化基盤で、n8nよりシンプルな操作感を志向する新鋭。コミュニティ製の「ピース」で対応サービスを拡張していくエコシステム設計が今風だ。クラウド版は2026年夏にクレジット制へ移行し、フロー数は全プラン無制限に（無料は月1,000クレジット）。AIエージェント機能の強化も続く。「自前で持てる自動化」の選択肢として、小規模チームの導入事例が着実に増えている。",
  pros:["MITライセンスの完全OSS","シンプルで取っつきやすいUI"], cons:["連携数・情報量は先行勢にまだ及ばず"],
  axes:[7,9,7,9], tags:["オープンソース","自前運用"]},
 
@@ -851,19 +910,19 @@ const TOOLS = [
 {cat:"hub", name:"Google AI Studio", domain:"aistudio.google.com", star:5, hot:true,
  maker:"Google", year:"2023年", env:"Web（API発行）", price:"<b>無料</b>（API従量課金あり）",
  lead:"最前線モデルを無料で試せる実験場。API入門の最適解",
- review:"Geminiの最新モデル群を無料でいじり倒せる開発プレイグラウンド。デフォルトモデルがGemini 3.5系に切り替わり、エージェント指向のAPIやAndroidネイティブのvibe coding対応など機能面の拡張も加速している。システムプロンプトやパラメータの実験、マルチモーダル入力の検証がブラウザだけで完結し、そのままAPIキーを発行して本番開発へ移行できる。無料枠の太さは業界随一で、「AIでアプリを作る」最初の一歩としてこれ以上の環境はない。",
+ review:"Geminiの最新モデル群を無料でいじり倒せる開発プレイグラウンド。2026年9月公開のGemini 3.8 Flashをはじめ、Googleの新モデルを公開と同時に試せるのが最大の価値で、エージェント指向のAPIやAndroidネイティブのvibe coding対応など機能面の拡張も加速している。システムプロンプトやパラメータの実験、マルチモーダル入力の検証がブラウザだけで完結し、そのままAPIキーを発行して本番開発へ移行できる。無料枠の太さは業界随一で、「AIでアプリを作る」最初の一歩としてこれ以上の環境はない。",
  pros:["最新モデルを無料で試し放題","実験→API発行→開発の導線が最短"], cons:["無料枠の利用はデータ学習への提供前提（規約確認を）"],
  axes:[9,10,9,9], tags:["Gemini開発環境","無料枠"]},
 {cat:"hub", name:"OpenRouter", domain:"openrouter.ai", star:5, hot:true,
- maker:"OpenRouter", year:"2023年", env:"API（Web管理画面）", price:"従量課金（クレジット制）",
+ maker:"OpenRouter（Stripeが買収合意）", year:"2023年", env:"API（Web管理画面）", price:"従量課金（クレジット制）",
  lead:"全モデルへの統合窓口。APIキー1本で世界が回る",
- review:"OpenAI・Anthropic・Google・オープンモデルまで、数百のモデルを単一のAPIで呼び出せる統合ゲートウェイ。モデルの乗り換えがパラメータ1行で済むため、開発でも自動化でも「とりあえずOpenRouter経由」が合理解になった。週間のトークン流通量は半年で5倍に急増し、2026年5月には約13億ドル評価での資金調達に加え、Stripeによる大型買収交渉も報じられるなど勢いは加速する一方。料金比較・障害時フォールバック・無料モデル枠と、痒い所に手が届く設計が憎い。",
+ review:"OpenAI・Anthropic・Google・オープンモデルまで、数百のモデルを単一のAPIで呼び出せる統合ゲートウェイ。モデルの乗り換えがパラメータ1行で済むため、開発でも自動化でも「とりあえずOpenRouter経由」が合理解になった。週間のトークン流通量は半年で5倍に急増し、2026年8月には決済大手Stripeによる買収（報道では70億ドル超）で合意。決済とAIルーティングが一体化していく流れの象徴になった。料金比較・障害時フォールバック・無料モデル枠と、痒い所に手が届く設計が憎い。",
  pros:["数百モデルをAPIキー1本で横断","トークン流通量が急拡大中の成長株"], cons:["わずかな手数料上乗せは物量で相殺する設計"],
  axes:[9,9,8,10], tags:["全AI統合窓口","API一本化"]},
 {cat:"hub", name:"Hugging Face", domain:"huggingface.co", star:5, hot:true,
- maker:"Hugging Face", year:"2016年", env:"Web／ライブラリ／API", price:"無料〜／Pro <b>9ドル</b>（月）",
+ maker:"Hugging Face（NVIDIAが買収契約）", year:"2016年", env:"Web／ライブラリ／API", price:"無料〜／Pro <b>9ドル</b>（月）",
  lead:"AI界のGitHub。モデルもデータもデモも、全部ここにある",
- review:"100万を超えるモデル、データセット、デモアプリ（Spaces）が集まるオープンAIエコシステムの中心地。新モデルの公開はまずここ、という業界の共通了解はもはやインフラの風格だ。transformersライブラリをはじめ開発の足回りも提供し、研究から趣味まであらゆる階層を支える。AIに関わるなら口座開設必須の「銀行」である。",
+ review:"100万を超えるモデル、データセット、デモアプリ（Spaces）が集まるオープンAIエコシステムの中心地。新モデルの公開はまずここ、という業界の共通了解はもはやインフラの風格だ。2026年9月にはNVIDIAが約129億ドルでの買収契約を結んだ（規制当局の審査を経て2027年上半期に完了見込み）。オープンさが保たれるかは今後の注目点だが、AIに関わるなら口座開設必須の「銀行」である。",
  pros:["オープンモデルの物量と鮮度は世界一","Spacesで最新技術を即体験できる"], cons:["物量ゆえ目当てに辿り着く検索力が要る"],
  axes:[9,10,7,10], tags:["AI界のGitHub","モデルハブ"]},
 {cat:"hub", name:"Replicate", domain:"replicate.com", star:4,
@@ -913,15 +972,21 @@ const TOOLS = [
 {cat:"local", name:"Open WebUI", domain:"openwebui.com", star:4,
  maker:"OSS（Open WebUI）", year:"2023年", env:"ローカル／セルフホスト（Docker）", price:"<b>無料</b>（OSS）",
  lead:"自宅に建てるChatGPT。ローカルLLMの「顔」になる",
- review:"OllamaやOpenAI互換APIにつなぐだけで、ChatGPT級のチャットUIが自宅サーバーに立ち上がる。OpenRouterとの提携で外部モデルへの接続も強化され、公式デスクトップアプリの登場やメモリー機能の拡充も進んだ。RAG（文書読み込み）、Web検索、画像生成連携、マルチユーザー管理まで装備は商用級で、ローカルLLMという「裸の機材」に家族やチームで使える「顔」を与えるフロントエンドとして、セルフホスト界の定番となった。",
+ review:"OllamaやOpenAI互換APIにつなぐだけで、ChatGPT級のチャットUIが自宅サーバーに立ち上がる。OpenRouterとの提携で外部モデルへの接続も強化され、公式デスクトップアプリやメモリー機能に続いて、2026年10月のv0.12ではリアルタイム音声通話と2段階認証にも対応した。RAG（文書読み込み）、Web検索、画像生成連携、マルチユーザー管理まで装備は商用級で、ローカルLLMという「裸の機材」に家族やチームで使える「顔」を与えるフロントエンドとして、セルフホスト界の定番となった。",
  pros:["商用級のチャットUIを自前で持てる","RAG・検索など機能拡張が活発"], cons:["Docker等の基本的なサーバー知識は必要"],
  axes:[8,10,6,9], tags:["ローカルChatGPT風","セルフホスト"]},
 {cat:"local", name:"Ollama", domain:"ollama.com", star:5,
  maker:"OSS（Ollama）", year:"2023年", env:"Win／Mac／Linux", price:"<b>無料</b>（OSS）",
  lead:"コマンド一発でLLMが動く。ローカルAIの「電源スイッチ」",
- review:"「ollama run」と打つだけで量子化済みモデルのダウンロードから起動まで完結する、ローカルLLM実行の事実上の標準。GPU/CPUの自動振り分け、OpenAI互換APIの提供と、面倒な部分をすべて隠蔽する設計思想が見事だ。最新版ではollamaコマンド自体がチャット・コード実行・Web検索までこなすエージェントへ進化し、クラウド連携機能も追加された。Open WebUIや各種エージェントの土台として、ローカルAIスタックの最下層を支える電源スイッチ的存在である。",
+ review:"「ollama run」と打つだけで量子化済みモデルのダウンロードから起動まで完結する、ローカルLLM実行の事実上の標準。GPU/CPUの自動振り分け、OpenAI互換APIの提供と、面倒な部分をすべて隠蔽する設計思想が見事だ。ollamaコマンド自体がチャット・コード実行・Web検索までこなすエージェントへ進化し、2026年9月のv0.40ではApple Silicon搭載MacでMLXが標準になって速度が向上。ChatGPTデスクトップアプリからOllamaのモデルを呼び出せる連携も加わった。Open WebUIや各種エージェントの土台として、ローカルAIスタックの最下層を支える電源スイッチ的存在である。",
  pros:["導入の簡単さはローカル界随一","OpenAI互換APIで他ツールと即連携"], cons:["快適動作には相応のメモリ／GPUが必要"],
  axes:[9,10,9,9], tags:["ローカルLLM","コマンド一発"]},
+{cat:"local", name:"LM Studio", domain:"lmstudio.ai", star:4, isNew:true,
+ maker:"Element Labs", year:"2023年", env:"Win／Mac／Linux（iPhone版あり）", price:"<b>無料</b>（個人・業務とも）",
+ lead:"クリックだけでローカルLLM。GUI派の決定版",
+ review:"モデルの検索・ダウンロード・チャットまでをすべて画面操作で完結できる、ローカルLLMのデスクトップアプリ。Hugging Face上のモデルをアプリ内で探してそのまま動かせ、OpenAI互換のローカルサーバー機能で他のツールともつながる。Apple SiliconのMLXにも早くから対応。0.4系では別のPCのモデルにつなぐ「LM Link」やiPhone版も加わった。コマンドが苦手ならOllamaよりこちらから入るのが近道だ。",
+ pros:["コマンド不要・画面操作だけで完結","OpenAI互換サーバーで他ツールと連携"], cons:["快適動作には相応のメモリ／GPUが必要"],
+ axes:[8,10,10,8], tags:["ローカルLLM","GUI","初心者向き"]},
 ];
 
 const TOP10 = [
@@ -937,10 +1002,87 @@ const TOP10 = [
   {name:"Hugging Face",    cat:"hub",   why:"AI界の中心地。全部ここにある"},
 ];
 
+// ============ AI NEWS（新しい順） ============
+const NEWS_PERIOD = "2026年8月〜10月";
+const NEWS = [
+{date:"2026-10-08", tag:"ビジネス", title:"Google、仕事を代わりにこなす「Gemini agent」",
+ body:"Google Cloudのイベントで、タスクの計画から実行までを担う統合エージェントを発表。Workspace・Microsoft 365・Slackなどとつながり、Claudeなど他社モデルも選べる。まずは企業向けで、「答えるAI」から「代わりに働くAI」への流れを決定づける一手だ。",
+ src:"TechCrunch", url:"https://techcrunch.com/2026/10/08/google-brings-agentic-ai-to-gemini-starting-with-businesses/"},
+{date:"2026-10-07", tag:"モデル", title:"Claude Haiku 5.5登場、安くて速い小型機",
+ body:"Anthropicが5.5世代の小型モデルを公開し、Opus・Sonnetに続いて5.5世代が出揃った。API料金はHaiku 4.5から大幅に下がり、Haikuとして初めて「思考の深さ」を調整できる。Claude.aiの全プランやClaude Codeでも使える。",
+ src:"Anthropic", url:"https://www.anthropic.com/claude-haiku-5-5"},
+{date:"2026-10-06", tag:"画像・動画", title:"「Nano Banana 2.1」が正式版に",
+ body:"Googleの画像生成・編集モデルがGemini APIで一般提供に。文字の描画、対話を重ねても崩れないキャラクターの一貫性、最大4Kの画質が向上した。旧モデルは非推奨になったため、APIで組み込んでいる人は移行が必要だ。",
+ src:"Google AI for Developers", url:"https://ai.google.dev/gemini-api/docs/changelog"},
+{date:"2026-10-06", tag:"規制・法律", title:"伊当局、Sunoの利用規約を調査",
+ body:"イタリアの競争当局（AGCM）が、Sunoの利用規約に消費者に不当な条項がある疑いで調査を開始。ユーザーが許諾するライセンスの広さ、著作者人格権の放棄、米国での強制仲裁などを問題視している。自作曲の権利の扱いは音楽AIユーザーにとって切実で、規約見直しにつながるか注目だ。",
+ src:"The Star（ロイター配信）", url:"https://www.thestar.com.my/tech/tech-news/2026/10/06/italy-regulator-probes-ai-music-startup-suno-over-terms-of-service"},
+{date:"2026-09-30", tag:"モデル", title:"Google次世代機「Gemini 4 Argon」発表",
+ body:"Google DeepMindが次世代のフロンティアモデルを発表。コーディング、法務・金融などの知的作業、サイバー防御に強く、出力上限は100万トークン。現在は審査を通ったサイバー防御担当者のみが使え、一般向けは有料API利用者とAI Ultra加入者から順次開放の予定（時期未定）。",
+ src:"Google Blog", url:"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"},
+{date:"2026-09-29", tag:"開発", title:"OpenAI DevDay、常駐エージェント「dots」",
+ body:"開発者会議で20以上の新機能を発表。目玉は専用のクラウドPCとブラウザを持ち、与えた目標に向けて24時間動き続けるエージェント「dots」と、Astraに迫る性能を約5分の1の価格で使える「GPT-6.1 Sol」。AIに仕事を丸ごと任せる流れが本格化している。",
+ src:"TechCrunch", url:"https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/"},
+{date:"2026-09-29", tag:"規制・法律", title:"米控訴裁「AI学習はフェアユースではない」",
+ body:"米第3巡回区控訴裁判所が、ROSS社がWestlawの判例要約を無断でAI学習に使ったのはフェアユースに当たらないとした一審判決を支持。AI学習のフェアユースに連邦控訴審が判断を示したのは初めてで、生成AIを巡る各地の学習データ訴訟に影響しそうだ。",
+ src:"Nieman Lab", url:"https://www.niemanlab.org/2026/09/federal-appeals-court-upholds-thomson-reuters-landmark-ai-copyright-win/"},
+{date:"2026-09-22", tag:"モデル", title:"Claude Opus 5.5、同等性能で約4割安く",
+ body:"Anthropicが5.5世代の最初のモデルを公開。多くの作業で上位のFable 5.1並みの性能を出しながら、コストはOpus 5より約40%安い。出力も30%以上速くなり、Pro・Maxなどのプランでは利用上限も引き上げられた。",
+ src:"Anthropic", url:"https://www.anthropic.com/news/claude-opus-5-5"},
+{date:"2026-09-11", tag:"日本", title:"Sakana AI、新版「Fugu Max/Ultra v2」",
+ body:"東京のSakana AIが、複数のAIモデルを束ねて使い分ける「Sakana Fugu」の新版を公開。低コスト版Maxは出力料金を他社主要モデルより40〜60%安く抑え、高性能版Ultra v2は一部の指標で海外大手を上回ったとする。規模で競うのとは別の道で、国産AIが存在感を示した。",
+ src:"Sakana AI", url:"https://sakana.ai/fugu-max-release/"},
+{date:"2026-09-04", tag:"音楽・音声", title:"Geminiで「Lyria 3.5」作曲が可能に",
+ body:"Googleの最新音楽生成モデルが、Geminiアプリ（全世界の全ユーザー）とGemini APIで使えるようになった。ジャンル・ボーカルの有無・曲の長さを選んで歌入りの曲が作れる。Sunoなど音楽AI専業の領域に、Googleが本格参入した格好だ。",
+ src:"Google Blog", url:"https://blog.google/innovation-and-ai/products/gemini-app/better-tracks-lyria-gemini/"},
+{date:"2026-09-03", tag:"モデル", title:"OpenAIの最上位「GPT-6 Astra」公開",
+ body:"OpenAIが新フラッグシップを公開。コンピューター操作・コーディング・科学分野で最高水準をうたい、社内のサイバー攻撃能力評価で初めて最高ランク「Critical」となったモデルでもある。ChatGPTではPro・Enterpriseなどから順に提供、API料金は高価格帯だ。",
+ src:"OpenAI", url:"https://openai.com/index/gpt-6-astra/"},
+{date:"2026-09-03", tag:"ビジネス", title:"NVIDIA、Hugging Faceを約129億ドルで買収へ",
+ body:"NVIDIAが、AIモデル共有の最大手Hugging Faceの買収で合意。ジェンスン・フアンCEOはオープンな運営を続け、NVIDIA製GPUの利用も必須にしないと約束した。オープンモデルとローカルAIの拠点の行方として、開発者が注視している。",
+ src:"evertiq", url:"https://evertiq.com/design/2026-09-03-nvidia-to-acquire-hugging-face-for-129-billion"},
+{date:"2026-08-25", tag:"日本", title:"政府、生成AIの知財原則「プリンシプル・コード」",
+ body:"知的財産戦略本部が、生成AI事業者に学習データの概要開示や権利者からの問い合わせへの回答などを求める原則を公表。日本でサービスを提供する海外事業者も対象になり得る。罰則はなく「守らないなら理由を説明」する方式だが、10月26日から届出受付が始まり、クリエイターが自作品の学習状況を確かめる手がかりになりそうだ。",
+ src:"内閣官房", url:"https://www.cas.go.jp/jp/seisakukaigi/titeki2/ai_principle_code/index.html"},
+{date:"2026-08-14", tag:"開発", title:"SpaceX、Cursorの買収を完了",
+ body:"SpaceXが、AIエディタ「Cursor」の開発元Anysphereを約600億ドル（全額株式）で買収し、新設のSpaceXAI部門に統合した。Cursorは巨大なGPU資源で自社モデルを強化するとしており、人気コーディングツールの方向性が変わる可能性がある。",
+ src:"GIGAZINE", url:"https://gigazine.net/gsc_news/en/20260816-spacex-officially-closes-cursor-acquisition/"},
+{date:"2026-08-02", tag:"規制・法律", title:"EU AI法、AI生成物の表示義務スタート",
+ body:"EU AI法第50条の透明性義務の適用が開始。チャットボットであることの明示、ディープフェイクへの表示、AI生成コンテンツへの機械可読な識別情報の付与が求められる（既存システムは12月2日まで猶予）。EU向けに作品を発信するクリエイターは表示ルールの確認が必要だ。",
+ src:"欧州委員会", url:"https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-Content"},
+];
+const NEWS_TAG_COLOR = {
+  "モデル":"var(--chat)", "画像・動画":"var(--video)", "音楽・音声":"var(--music)",
+  "開発":"var(--dev)", "ビジネス":"var(--hub)", "規制・法律":"var(--ink)", "日本":"var(--research)",
+};
+
 const catById = Object.fromEntries(CATS.map(c=>[c.id,c]));
+
+// 掲載本数はTOOLSから自動計算
+document.querySelectorAll(".js-total").forEach(el=>el.textContent = TOOLS.length);
+document.getElementById("visibleCount").textContent = TOOLS.length;
+
+// news
+document.getElementById("newsSub").textContent =
+  `${NEWS_PERIOD}のAI業界の主要ニュース${NEWS.length}本を編集部が厳選。新しい順に並べた。見出しの下のリンクから一次情報に飛べる。`;
+const NEW_DAYS = 14;
+document.getElementById("newsList").innerHTML = NEWS.map(n=>{
+  const fresh = (Date.now() - new Date(n.date+"T00:00:00+09:00")) / 864e5 <= NEW_DAYS;
+  return `<article class="news-item">
+    <div class="news-meta">
+      <span class="news-date">${n.date.replaceAll("-",".")}</span>
+      <span class="news-tag" style="--t:${NEWS_TAG_COLOR[n.tag]||"var(--ink)"}">${n.tag}</span>
+      ${fresh?'<span class="news-new">NEW</span>':''}
+    </div>
+    <div class="news-title">${n.title}</div>
+    <p class="news-body">${n.body}</p>
+    <div class="news-src">SOURCE：<a href="${n.url}" target="_blank" rel="noopener">${n.src} →</a></div>
+  </article>`;
+}).join("");
 
 // cover contents (目次)
 document.getElementById("coverContents").innerHTML =
+  `<a href="#news"><b>NW</b>AI NEWS</a>` +
   `<a href="#top10"><b>BB</b>BEST BUY 10</a>` +
   CATS.map(c=>`<a href="#sec-${c.id}"><b>${c.no}</b>${c.ja}</a>`).join("");
 
@@ -977,6 +1119,7 @@ document.getElementById("main").innerHTML = CATS.map(c=>{
       <div class="g-top">
         <span class="g-no en">${c.no}-${String(i+1).padStart(2,"0")}</span>
         <span class="g-cattag">${c.ja}</span>
+        ${t.isNew?'<span class="g-newentry">NEW ENTRY</span>':''}
         ${t.hot?'<span class="g-hot">BEST BUY</span>':''}
       </div>
       <div class="g-head">
